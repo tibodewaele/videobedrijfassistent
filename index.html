@@ -2449,15 +2449,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   font: 400 clamp(32px, 12.5cqw, 54px)/.95 var(--font-display); color: var(--orange-light);
   letter-spacing: .01em; text-transform: uppercase; text-align: center;
 }
-/* Filmcamera: twee 3D-renders met exact dezelfde vorm. De donkere staat als achtergrond,
+/* Filmcamera, fotocamera en smartphone: per toestel twee 3D-renders met exact dezelfde vorm. De donkere staat als achtergrond,
    de kraslaag (canvas) toont de oranje erbovenop. Beide gebruiken een raster van 400 x 370. */
 .kr-zone {
   position: relative; aspect-ratio: 400 / 370;
-  background: url("project-assets/images/kraskaarten/camera-donker.webp") center / 100% 100% no-repeat;
-  -webkit-user-select: none; user-select: none;
+  background: var(--toestel) center / 100% 100% no-repeat;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform .25s ease-out;
 }
+.kr-film { --toestel: url("project-assets/images/kraskaarten/filmcamera-donker.webp"); }
+.kr-foto { --toestel: url("project-assets/images/kraskaarten/fotocamera-donker.webp"); }
+.kr-tel  { --toestel: url("project-assets/images/kraskaarten/smartphone-donker.webp"); }
 /* gloed en schaduw op de grond */
 .kr-card { position: relative; }
 .kr-card::before {
@@ -2470,6 +2473,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .kr-text { margin-top: 3cqw; padding: 0 3cqw; text-align: center; font-size: clamp(14px, 4.7cqw, 20px); line-height: 1.4; font-weight: 500; text-wrap: balance; }
+.kr-foto .kr-answer { inset: 37% 29% 14% 25.5%; }
+.kr-foto .kr-name { font-size: clamp(25px, 9.8cqw, 42px); }
+.kr-foto .kr-text { padding: 0; margin-top: 2cqw; font-size: clamp(12.5px, 4.1cqw, 17px); }
+.kr-tel .kr-answer { inset: 15% 29.5% 8% 28.5%; }
+.kr-tel .kr-text { padding: 0 1cqw; margin-top: 5cqw; }
+.kr-tel.kr-card::before { left: 18%; right: 18%; }
 /* Verticaal vegen blijft scrollen, dwars vegen krast */
 .kr-foil { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; transition: opacity .5s ease; }
 .kr-card.is-open .kr-foil { opacity: 0; pointer-events: none; }
@@ -2482,6 +2491,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 }
 .kr-show:focus-visible { opacity: 1; outline: 3px solid var(--white); }
 .kr-card.is-open .kr-show { display: none; }
+.kr-foto .kr-show { left: 48.5%; bottom: 14%; } .kr-tel .kr-show { left: 49.5%; }
 @media (max-width: 899px) {
   .kr { padding: 24px 0 80px; scroll-margin-top: 60px; }
   .kr-row { grid-template-columns: minmax(0, 1fr); width: calc(100% - 48px); max-width: 440px; margin-top: 40px; }
@@ -2495,7 +2505,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="kr-sub">Maar het komt er niet van. Meestal om één van deze redenen. Krab met je <span class="kr-hint-mouse">muis</span><span class="kr-hint-touch">vinger</span> om te zien of dit ook jouw redenen zijn.</p>
   </div>
   <div class="kr-row">
-    <article class="kr-card">
+    <article class="kr-card kr-film" data-toestel="filmcamera">
       <div class="kr-zone">
         <div class="kr-answer">
           <h3 class="kr-name">Geen tijd</h3>
@@ -2503,7 +2513,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="kr-card">
+    <article class="kr-card kr-foto" data-toestel="fotocamera">
       <div class="kr-zone">
         <div class="kr-answer">
           <h3 class="kr-name">Geen plan</h3>
@@ -2511,7 +2521,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </article>
-    <article class="kr-card">
+    <article class="kr-card kr-tel" data-toestel="smartphone">
       <div class="kr-zone">
         <div class="kr-answer">
           <h3 class="kr-name">Te duur</h3>
@@ -2523,19 +2533,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <script>
-// Kraskaarten in de vorm van een filmcamera. De tekst staat gewoon in de pagina; het
-// script legt er een oranje 3D-camera overheen die je wegkrast. Zonder JavaScript is alles dus meteen leesbaar.
+// Kraskaarten in de vorm van een filmcamera, fotocamera en smartphone. De tekst staat gewoon in de pagina; het
+// script legt er een oranje 3D-toestel overheen die je wegkrast. Zonder JavaScript is alles dus meteen leesbaar.
 (() => {
-  const OPEN_AT = 0.5;   // deel van de camerabody dat weggekrast moet zijn voor de rest vanzelf verdwijnt
-  const BRUSH = 24;      // straal van het muntje in px
+  const OPEN_AT = 0.5;   // deel van het krasvlak dat weggekrast moet zijn voor de rest vanzelf verdwijnt
+  const BRUSH = matchMedia('(pointer: coarse)').matches ? 28 : 24;   // straal van het muntje in px, iets breder voor een vinger
   const COLS = 22, ROWS = 15;
-  const BODY = { x: 27, y: 145, w: 278, h: 195 };   // zijpaneel op het raster van 400 x 370
+  // krasvlak op het raster van 400 x 370: zijpaneel, lens (rond) en scherm
+  const VLAK = {
+    filmcamera: { x: 27, y: 145, w: 278, h: 195 },
+    fotocamera: { x: 88, y: 123, w: 214, h: 214, rond: true },
+    smartphone: { x: 110, y: 20, w: 176, h: 330 }
+  };
   const kantelt = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const camera = new Image();
-  camera.src = 'project-assets/images/kraskaarten/camera-oranje.webp';
 
   document.querySelectorAll('.kr-card').forEach((card, nr) => {
     const zone = card.querySelector('.kr-zone');
+    const BODY = VLAK[card.dataset.toestel];
+    const camera = new Image();
+    camera.src = 'project-assets/images/kraskaarten/' + card.dataset.toestel + '-oranje.webp';
+    const vakjes = [];   // middelpunten van het krasvlak, zonder de hoeken als het rond is
+    for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+      const u = (c + .5) / COLS, v = (r + .5) / ROWS;
+      if (!BODY.rond || Math.hypot(u - .5, v - .5) < .5) vakjes.push([(BODY.x + u * BODY.w) / 400, (BODY.y + v * BODY.h) / 370]);
+    }
     const foil = document.createElement('canvas');
     const ctx = foil.getContext('2d');
     if (!ctx) return;
@@ -2566,7 +2587,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       } else {   // tot de render geladen is
         ctx.fillStyle = '#D03E00'; ctx.fillRect(BODY.x, BODY.y, BODY.w, BODY.h);
         ctx.font = "54px 'Bebas Neue', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#F0EDE8'; ctx.fillText('KRAB HIER', BODY.x + BODY.w / 2, BODY.y + BODY.h / 2);
+        ctx.fillStyle = '#F0EDE8'; ctx.fillText('KRAB HIER', BODY.x + BODY.w / 2, BODY.y + BODY.h / 2, BODY.w - 24);
       }
       ctx.restore();
       ctx.globalCompositeOperation = 'destination-out';
@@ -2579,10 +2600,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const a = Math.random() * 6.283, r = BRUSH * (.6 + Math.random() * .5);
         ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 2 + Math.random() * 5, 0, 7); ctx.fill();
       }
-      // enkel het zijpaneel telt mee: daar staat de tekst onder
-      const bx = BODY.x / 400 * w, by = BODY.y / 370 * h, cw = BODY.w / 400 * w / COLS, ch = BODY.h / 370 * h / ROWS;
-      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++)
-        if (Math.hypot(bx + (c + .5) * cw - x, by + (r + .5) * ch - y) < BRUSH) hit.add(r * COLS + c);
+      // enkel het krasvlak telt mee: daar staat de tekst onder
+      vakjes.forEach(([u, v], i) => { if (Math.hypot(u * w - x, v * h - y) < BRUSH) hit.add(i); });
     }
     function open() { card.classList.add('is-open'); }
     function scratch(e) {
@@ -2591,7 +2610,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const from = last || { x, y }, n = Math.max(1, Math.ceil(Math.hypot(x - from.x, y - from.y) / 7));
       for (let i = 1; i <= n; i++) dab(from.x + (x - from.x) * i / n, from.y + (y - from.y) * i / n);
       last = { x, y };
-      if (hit.size / (COLS * ROWS) > OPEN_AT) open();
+      if (hit.size / vakjes.length > OPEN_AT) open();
     }
     foil.addEventListener('pointerdown', e => { last = null; scratch(e); });
     foil.addEventListener('pointermove', scratch);
