@@ -477,20 +477,21 @@
   }
   /* 3D-letters die over de onderkant van de titel vallen */
   .hero-kicker {
-    position: relative; z-index: 2; width: fit-content; margin: -.64em auto 30px;
+    position: relative; z-index: 2; width: fit-content; margin: -.74em auto 30px;
     font: 400 clamp(30px, max(5vw, min(11.2vw, 46px)), 80px)/1 var(--font-display);
     letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: #FFF8EF;
     text-shadow:
-      .012em .014em 0 #E9C9B4, .024em .028em 0 #A83A08, .036em .042em 0 #963205, .048em .056em 0 #842A03,
-      .060em .070em 0 #712302, .072em .084em 0 #5E1C01, .084em .098em 0 #4B1601, .096em .112em 0 #3A1000,
-      .11em .16em .10em rgba(8,4,2,.9), .14em .26em .35em rgba(8,4,2,.75);
-    transform: perspective(700px) rotateX(12deg) rotate(-3deg);
+      0 .014em 0 #D9D4CC, 0 .028em 0 #C2BCB3, 0 .042em 0 #A9A39A, 0 .056em 0 #8F8982,
+      0 .070em 0 #756F69, 0 .084em 0 #5B5651, 0 .098em 0 #423E3A,
+      0 .13em .07em rgba(8,4,2,.95), 0 .2em .22em rgba(8,4,2,.7),
+      0 0 .32em rgba(255,244,230,.5), 0 0 .8em rgba(255,236,214,.32);
+    transform: perspective(700px) rotateX(12deg);
     animation: kicker-in .9s cubic-bezier(.2,.9,.25,1.15) .55s both;
   }
   @keyframes kicker-in {
-    from { opacity: 0; transform: perspective(700px) translateY(34px) rotateX(58deg) rotate(-3deg) scale(.82); }
+    from { opacity: 0; transform: perspective(700px) translateY(34px) rotateX(58deg) scale(.82); }
   }
-  @media (max-width: 1000px) { .hero-kicker { margin-top: -.5em; } }
+  @media (max-width: 1000px) { .hero-kicker { margin-top: -.68em; } }
   @media (prefers-reduced-motion: reduce) { .hero-kicker { animation: none; } }
 
   .hero-sub {
