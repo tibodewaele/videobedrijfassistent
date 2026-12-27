@@ -475,16 +475,23 @@
     .hero-content .hero-sub { margin-bottom: 28px; }
     .hero-content .hero-tags { margin-top: 28px; }
   }
+  /* 3D-letters die over de onderkant van de titel vallen */
   .hero-kicker {
-    font-family: var(--font-condensed);
-    font-size: clamp(20px, 2.2vw, 30px);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--white);
-    margin: 0 auto 24px;
+    position: relative; z-index: 2; width: fit-content; margin: -.64em auto 30px;
+    font: 400 clamp(30px, max(5vw, min(11.2vw, 46px)), 80px)/1 var(--font-display);
+    letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: #FFF8EF;
+    text-shadow:
+      .012em .014em 0 #E9C9B4, .024em .028em 0 #A83A08, .036em .042em 0 #963205, .048em .056em 0 #842A03,
+      .060em .070em 0 #712302, .072em .084em 0 #5E1C01, .084em .098em 0 #4B1601, .096em .112em 0 #3A1000,
+      .11em .16em .10em rgba(8,4,2,.9), .14em .26em .35em rgba(8,4,2,.75);
+    transform: perspective(700px) rotateX(12deg) rotate(-3deg);
+    animation: kicker-in .9s cubic-bezier(.2,.9,.25,1.15) .55s both;
   }
+  @keyframes kicker-in {
+    from { opacity: 0; transform: perspective(700px) translateY(34px) rotateX(58deg) rotate(-3deg) scale(.82); }
+  }
+  @media (max-width: 1000px) { .hero-kicker { margin-top: -.5em; } }
+  @media (prefers-reduced-motion: reduce) { .hero-kicker { animation: none; } }
 
   .hero-sub {
     font-size: 15px;
