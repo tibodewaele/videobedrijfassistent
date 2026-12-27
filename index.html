@@ -88,34 +88,6 @@
     transition: all 0.18s ease;
   }
 
-  /* INTRO: logo-animatie die over de site ligt tot ze is afgespeeld */
-  .intro {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 1;
-    transition: opacity 0.8s ease;
-  }
-  .intro video {
-    width: min(58vw, 720px);
-    height: auto;
-    max-height: 58vh;
-    object-fit: contain;
-  }
-  .intro.is-done {
-    opacity: 0;
-    pointer-events: none;
-  }
-  html.intro-lock, html.intro-lock body { overflow: hidden; }
-  /* wie beweging beperkt heeft, krijgt de site meteen */
-  @media (prefers-reduced-motion: reduce) {
-    .intro { display: none; }
-  }
-
   /* NAV */
   nav {
     position: fixed; top: 0; left: 0; right: 0;
@@ -1739,78 +1711,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 
-<!-- INTRO -->
-<div class="intro" id="intro" aria-hidden="true">
-  <!-- De bron staat bewust in data-src: zo wordt de video alleen opgehaald
-       wanneer de intro ook echt gaat spelen. -->
-  <video id="introVideo" muted playsinline preload="none" disablepictureinpicture
-         data-src="project-assets/videos-web/contour-intro-web.mp4"></video>
-</div>
-<noscript><style>.intro { display: none !important; }</style></noscript>
-<script>
-(function () {
-  // Op telefoons slaan we de logo-intro over: daar kost ze de meeste laadtijd en
-  // schuift ze de eigenlijke pagina enkele seconden vooruit. Zet deze op false
-  // als je de intro ook op mobiel wil tonen.
-  var SKIP_INTRO_ON_MOBILE = true;
-
-  var intro = document.getElementById('intro');
-  if (!intro) return;
-  var v = document.getElementById('introVideo');
-  var root = document.documentElement;
-  var done = false;
-
-  function reveal() {
-    if (done) return;
-    done = true;
-    try { sessionStorage.setItem('contourIntro', '1'); } catch (e) {}
-    intro.classList.add('is-done');
-    root.classList.remove('intro-lock');
-    setTimeout(function () { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 900);
-  }
-
-  var seen = false;
-  try { seen = sessionStorage.getItem('contourIntro') === '1'; } catch (e) {}
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var smallScreen = SKIP_INTRO_ON_MOBILE &&
-    window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-
-  // al gezien in deze sessie, beweging beperkt, of op een telefoon:
-  // meteen de site tonen en de video nooit ophalen
-  if (seen || reduce || smallScreen) { intro.parentNode.removeChild(intro); return; }
-
-  root.classList.add('intro-lock');
-  v.src = v.dataset.src;
-  v.preload = 'auto';
-  v.load();
-
-  v.addEventListener('ended', reveal);
-  v.addEventListener('error', reveal);
-  intro.addEventListener('click', reveal);
-  document.addEventListener('keydown', reveal);
-
-  // Niet alleen op 'ended' vertrouwen: dat event blijft in sommige browsers uit
-  // wanneer de video precies op het einde blijft staan. We kijken daarom ook zelf
-  // of de speelkop het einde heeft bereikt.
-  v.addEventListener('timeupdate', function () {
-    if (v.duration && v.currentTime >= v.duration - 0.12) reveal();
-  });
-  var poll = setInterval(function () {
-    if (v.duration && v.currentTime >= v.duration - 0.12) { clearInterval(poll); reveal(); }
-  }, 120);
-
-  // komt de video niet op gang, dan niet blijven hangen op een zwart scherm
-  var guard = setTimeout(function () { if (v.currentTime < 0.1) reveal(); }, 2200);
-  v.addEventListener('playing', function () { clearTimeout(guard); });
-  setTimeout(reveal, 9000);   // harde bovengrens
-
-  var p = v.play();
-  if (p && p.catch) p.catch(reveal);
-})();
-</script>
-
-
 <div class="cursor" id="cursor"></div>
 <div class="cursor-follower" id="cursor-follower"></div>
 
@@ -2289,14 +2189,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(rgba(8,4,2,.62), transparent 40%);
 }
-/* Warme waas onderaan: houdt de beschrijving leesbaar boven tekst in de ads zelf,
-   en laat de onderrand afsteken tegen de zwarte pagina. */
-.dk-media::before {
-  content: ''; position: absolute; inset: 50% 0 0; z-index: 1;
-  background: linear-gradient(rgba(44,20,9,.62), rgba(62,27,11,.80));
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  -webkit-mask-image: linear-gradient(transparent, #000 15%); mask-image: linear-gradient(transparent, #000 15%);
-}
 /* Animaties bevatten tekst tot tegen de rand: volle breedte tonen, niets afsnijden.
    De bovenkant vervaagt zodat hun logo niet door de kaarttitel loopt. */
 .dk-media-anim { background: #15191d; }
@@ -2314,12 +2206,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .dk-name {
   position: absolute; top: var(--dk-pad); left: var(--dk-pad); right: var(--dk-pad);
   transform: translateY(var(--cut));
-  font: 400 clamp(26px, 2.2vw, 42px)/.95 var(--font-display, 'Bebas Neue', sans-serif);
+  font: 400 clamp(25px, 2.1vw, 42px)/.95 var(--font-display, 'Bebas Neue', sans-serif);
   letter-spacing: .01em; text-transform: uppercase;
 }
 .dk-desc {
-  position: absolute; top: calc(50% + 71px); left: var(--dk-pad); right: var(--dk-pad);
-  font-size: 15px; line-height: 25px;
+  position: absolute; bottom: calc(var(--dk-grow) + 62px); left: var(--dk-pad); right: var(--dk-pad);
+  isolation: isolate; font-size: 15px; line-height: 23px;
+}
+/* Warme waas achter de beschrijving: groeit mee met de lengte van de tekst, houdt die
+   leesbaar boven tekst in de ads zelf, en laat de onderrand afsteken tegen de pagina. */
+.dk-desc::before {
+  content: ''; position: absolute; z-index: -1;
+  inset: -64px calc(-1 * var(--dk-pad)) -200px;
+  background: linear-gradient(rgba(44,20,9,.66), rgba(62,27,11,.80));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(transparent, #000 52px); mask-image: linear-gradient(transparent, #000 52px);
 }
 .dk-more {
   position: absolute; bottom: 27px; left: var(--dk-pad);
@@ -2338,9 +2239,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   border: 3px solid var(--orange-light, #FF6321);
 }
 
-@media (max-width: 1400px) { .dk { --dk-pad: 20px; } .dk-desc { font-size: 14px; line-height: 22px; } }
+@media (max-width: 1400px) { .dk { --dk-pad: 20px; } .dk-desc { font-size: 14px; line-height: 20px; } }
 @media (max-width: 1199px), (hover: none) {
   .dk-card, .dk-card:first-child { --lift: var(--dk-grow); height: var(--dk-rest); }
+  .dk-desc { bottom: 62px; }
   .dk-more span { opacity: 1; }
 }
 /* Vijf kaarten op kleinere schermen: 3 + 2, daarna 2 + 2 + 1, daarna onder elkaar */
@@ -2350,7 +2252,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   .dk-card { grid-column: span 2; }
   .dk-card:nth-child(n+4) { grid-column: span 3; }
   .dk-name { font-size: 34px; }
-  .dk-desc { font-size: 15px; line-height: 25px; }
+  .dk-desc { font-size: 15px; line-height: 23px; }
 }
 @media (max-width: 899px) {
   .dk-card, .dk-card:nth-child(n+4) { grid-column: span 3; }
@@ -2377,8 +2279,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="dk-media">
         <video class="dk-slide is-on" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/flowkify.webp" data-src="project-assets/videos-web/dienstenkaarten/flowkify.mp4"></video>
       </div>
-      <h3 class="dk-name">Video<br>advertenties</h3>
-      <p class="dk-desc">Scripts, opnames en montage, gericht op conversie.</p>
+      <h3 class="dk-name">Video-<br>advertenties</h3>
+      <p class="dk-desc">Video-advertenties gericht op conversie. Deze brengen jouw potentiële klant recht naar jouw site of social media pagina. Ze bevatten een sterke hook en een krachtige call to action.</p>
       <span class="dk-more"><span>Lees meer</span></span>
     </a>
     <a class="dk-card" href="#contact">
@@ -2387,8 +2289,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <img class="dk-slide" src="project-assets/images/dienstenkaarten/cas-badkamer.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
         <img class="dk-slide" src="project-assets/images/dienstenkaarten/cas-warmtepomp.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
       </div>
-      <h3 class="dk-name">Foto<br>ads</h3>
-      <p class="dk-desc">Sterke beelden die stoppen met scrollen en aanzetten tot klikken.</p>
+      <h3 class="dk-name">Foto-<br>advertenties</h3>
+      <p class="dk-desc">Sterke beelden met nog sterkere teksten. Zo ontdekken we waar jouw klant geïnteresseerd in is.</p>
       <span class="dk-more"><span>Lees meer</span></span>
     </a>
     <a class="dk-card" href="#contact">
@@ -2397,7 +2299,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cas-social.webp" data-src="project-assets/videos-web/dienstenkaarten/cas-social.mp4"></video>
       </div>
       <h3 class="dk-name">Social<br>video's</h3>
-      <p class="dk-desc">Korte video's die je merk zichtbaar houden.</p>
+      <p class="dk-desc">Dagelijkse reels om het vertrouwen in jouw bedrijf, product of dienst te versterken.</p>
       <span class="dk-more"><span>Lees meer</span></span>
     </a>
     <a class="dk-card" href="#contact">
@@ -2408,13 +2310,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-meeting.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-meeting.mp4"></video>
       </div>
       <h3 class="dk-name">AI<br>animaties</h3>
-      <p class="dk-desc">Bewegende beelden die je aanbod in seconden duidelijk maken.</p>
+      <p class="dk-desc">Heel snelle animaties die jouw boodschap in max. 10 seconden overbrengen. Snelheid is de sleutel tot succes!</p>
       <span class="dk-more"><span>Lees meer</span></span>
     </a>
     <a class="dk-card" href="#contact">
       <div class="dk-media"><!-- VOORBEELD 5: leadgeneratie, Google & Meta Ads --></div>
-      <h3 class="dk-name">Leadgeneratie<br>Google &amp; Meta Ads</h3>
-      <p class="dk-desc">Campagnes die de juiste mensen bereiken en leads binnenbrengen.</p>
+      <h3 class="dk-name">Leadgeneratie<br>Google en Meta ads</h3>
+      <p class="dk-desc">Professionele strategische ondersteuning bij het bereiken van jouw ideale doelpubliek.</p>
       <span class="dk-more"><span>Lees meer</span></span>
     </a>
   </div>
