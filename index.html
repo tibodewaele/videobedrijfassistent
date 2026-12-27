@@ -494,7 +494,7 @@
      html.opening staat enkel aan terwijl de opening loopt; zonder script staat alles er gewoon. */
   .hero-text { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
   .hero-logo-anim {
-    position: absolute; left: 50%; top: 44%; width: min(86vw, 620px); height: auto;
+    position: absolute; left: 50%; top: 40%; width: min(96vw, 1240px, 138vh); max-width: none; height: auto;
     transform: translate(-50%, -50%); pointer-events: none; transition: opacity .4s ease, transform .4s ease;
   }
   .hero-logo-anim.weg { opacity: 0; transform: translate(-50%, -50%) scale(.96); }
@@ -1960,7 +1960,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         html.classList.add('toon-tekst');
         setTimeout(() => { html.classList.remove('opening', 'toon-tekst'); logo.remove(); }, 1900);
       };
-      const wacht = setTimeout(tekst, 1500);  // traag internet: niet op het logo blijven wachten
+      const wacht = setTimeout(tekst, 2200);  // traag internet: niet op het logo blijven wachten
       logo.className = 'hero-logo-anim'; logo.alt = '';
       logo.onload = () => {
         if (bezig || html.classList.contains('toon-tekst')) return;
@@ -1970,7 +1970,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       };
       logo.onerror = tekst;
       logo.fetchPriority = 'high';
-      logo.src = 'project-assets/images/contour-logo-animatie.webp';
+      logo.src = 'project-assets/images/contour-logo-animatie' + (innerWidth > 768 ? '-groot' : '') + '.webp';
       // wie meteen naar beneden scrolt, krijgt de tekst direct
       addEventListener('scroll', () => { if (scrollY > 80) tekst(); }, { passive: true });
     })();
