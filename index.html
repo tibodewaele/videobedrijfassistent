@@ -2262,12 +2262,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   font: 700 clamp(40px, 5vw, 64px)/.95 var(--font-display, 'Bebas Neue', sans-serif);
   text-transform: uppercase;
 }
+.dk-title, .dk-sub { text-wrap: balance; }
 .dk-title span { color: var(--orange, #D03E00); }
-.dk-sub { max-width: 400px; margin: 28px auto 0 !important; font-size: 17px; line-height: 27px; }
+.dk-sub { max-width: 560px; margin: 28px auto 0 !important; font-size: 17px; line-height: 27px; }
+.dk-sub-lg { margin-top: 16px !important; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.35; font-weight: 500; }
 
 .dk-row {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
-  width: min(83%, 1474px); margin: 80px auto 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;
+  width: min(92%, 1700px); margin: 80px auto 0;
 }
 
 /* De kaart heeft altijd haar maximale hoogte; clip-path toont er een deel van.
@@ -2295,6 +2297,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   -webkit-mask-image: linear-gradient(transparent, #000 15%); mask-image: linear-gradient(transparent, #000 15%);
 }
+/* Animaties bevatten tekst tot tegen de rand: volle breedte tonen, niets afsnijden.
+   De bovenkant vervaagt zodat hun logo niet door de kaarttitel loopt. */
+.dk-media-anim { background: #15191d; }
+.dk-media-anim video {
+  -webkit-mask-image: linear-gradient(transparent 20%, #000 31%); mask-image: linear-gradient(transparent 20%, #000 31%);
+}
+@media (min-width: 1200px) {
+  .dk-media.dk-media-anim .dk-slide { inset: 250px 0 auto; height: auto; aspect-ratio: 9 / 16; margin-top: -85%; }
+}
 /* Slides: de volgende schuift van rechts binnen, de vorige verdwijnt links */
 .dk-media .dk-slide { position: absolute; inset: 0; transform: translateX(100%); visibility: hidden; }
 .dk-media .dk-slide.is-on { transform: none; visibility: visible; }
@@ -2303,7 +2314,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .dk-name {
   position: absolute; top: var(--dk-pad); left: var(--dk-pad); right: var(--dk-pad);
   transform: translateY(var(--cut));
-  font: 400 clamp(26px, 2.6vw, 42px)/.95 var(--font-display, 'Bebas Neue', sans-serif);
+  font: 400 clamp(26px, 2.2vw, 42px)/.95 var(--font-display, 'Bebas Neue', sans-serif);
   letter-spacing: .01em; text-transform: uppercase;
 }
 .dk-desc {
@@ -2327,21 +2338,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   border: 3px solid var(--orange-light, #FF6321);
 }
 
-@media (max-width: 1300px) { .dk-row { width: calc(100% - 48px); } }
-@media (max-width: 999px), (hover: none) {
+@media (max-width: 1400px) { .dk { --dk-pad: 20px; } .dk-desc { font-size: 14px; line-height: 22px; } }
+@media (max-width: 1199px), (hover: none) {
   .dk-card, .dk-card:first-child { --lift: var(--dk-grow); height: var(--dk-rest); }
   .dk-more span { opacity: 1; }
 }
-@media (max-width: 999px) { .dk-row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 56px; } .dk-name { font-size: 34px; } }
-@media (max-width: 599px) { .dk { --dk-rest: 400px; padding: 80px 0; } .dk-row { grid-template-columns: 1fr; } }
+/* Vijf kaarten op kleinere schermen: 3 + 2, daarna 2 + 2 + 1, daarna onder elkaar */
+@media (max-width: 1199px) {
+  .dk { --dk-pad: 25px; }
+  .dk-row { grid-template-columns: repeat(6, minmax(0, 1fr)); width: calc(100% - 48px); margin-top: 56px; }
+  .dk-card { grid-column: span 2; }
+  .dk-card:nth-child(n+4) { grid-column: span 3; }
+  .dk-name { font-size: 34px; }
+  .dk-desc { font-size: 15px; line-height: 25px; }
+}
+@media (max-width: 899px) {
+  .dk-card, .dk-card:nth-child(n+4) { grid-column: span 3; }
+  .dk-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .dk { --dk-rest: 400px; padding: 80px 0; }
+  .dk-row { grid-template-columns: minmax(0, 1fr); }
+  .dk-card, .dk-card:nth-child(n+4), .dk-card:last-child { grid-column: auto; }
+}
 @media (prefers-reduced-motion: reduce) { .dk-more span { transition: none; } }
 </style>
 
 <section class="dk" id="wat-we-maken" aria-labelledby="dk-kop">
   <div class="dk-head">
     <p class="dk-label">Meer leads <span class="dk-toggle" aria-hidden="true"></span></p>
-    <h2 class="dk-title" id="dk-kop">Geen losse content,<br><span>maar ads die klanten opleveren.</span></h2>
-    <p class="dk-sub">Vier diensten die elkaar versterken, van het eerste idee tot de lead in je inbox.</p>
+    <h2 class="dk-title" id="dk-kop">Je klanten zien je concurrenten elke dag.<br><span>Maar jij bent onzichtbaar.</span></h2>
+    <p class="dk-sub">5 soorten content, een volledige contentkalender en een leadgeneratiesysteem dat jou meer klanten oplevert. Wie heeft er gekeken en hoelang?</p>
+    <p class="dk-sub dk-sub-lg">Jij hoeft zelfs je smartphone niet aan te raken.</p>
   </div>
 
   <div class="dk-row">
@@ -2367,15 +2395,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="dk-media">
         <video class="dk-slide is-on" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-feest.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-feest.mp4"></video>
         <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cas-social.webp" data-src="project-assets/videos-web/dienstenkaarten/cas-social.mp4"></video>
-        <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-presenteren.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-presenteren.mp4"></video>
-        <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-meeting.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-meeting.mp4"></video>
       </div>
       <h3 class="dk-name">Social<br>video's</h3>
-      <p class="dk-desc">Korte video's en animaties die je merk zichtbaar houden.</p>
+      <p class="dk-desc">Korte video's die je merk zichtbaar houden.</p>
       <span class="dk-more"><span>Lees meer</span></span>
     </a>
     <a class="dk-card" href="#contact">
-      <div class="dk-media"><!-- VOORBEELD 4: leadgeneratie, Google & Meta Ads --></div>
+      <div class="dk-media dk-media-anim">
+        <video class="dk-slide is-on" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cas-animatie-badkamer.webp" data-src="project-assets/videos-web/dienstenkaarten/cas-animatie-badkamer.mp4"></video>
+        <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-presenteren.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-presenteren.mp4"></video>
+        <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cas-animatie-offertes.webp" data-src="project-assets/videos-web/dienstenkaarten/cas-animatie-offertes.mp4"></video>
+        <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-meeting.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-meeting.mp4"></video>
+      </div>
+      <h3 class="dk-name">AI<br>animaties</h3>
+      <p class="dk-desc">Bewegende beelden die je aanbod in seconden duidelijk maken.</p>
+      <span class="dk-more"><span>Lees meer</span></span>
+    </a>
+    <a class="dk-card" href="#contact">
+      <div class="dk-media"><!-- VOORBEELD 5: leadgeneratie, Google & Meta Ads --></div>
       <h3 class="dk-name">Leadgeneratie<br>Google &amp; Meta Ads</h3>
       <p class="dk-desc">Campagnes die de juiste mensen bereiken en leads binnenbrengen.</p>
       <span class="dk-more"><span>Lees meer</span></span>
@@ -2388,12 +2425,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   const row = document.querySelector('.dk-row');
   if (!row) return;
   const cards = [...row.querySelectorAll('.dk-card')];
-  const wave = matchMedia('(min-width: 1000px) and (hover: hover)');
+  const wave = matchMedia('(min-width: 1200px) and (hover: hover)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const GROW = 59;     // px per kant, gelijk aan --dk-grow
   const REACH = 2.05;  // bereik van de golf, in kaartbreedtes
   const TAU = 110;     // naijlen in ms
-  const REST = [29, 0, 0, 0];
+  const REST = [29, 0, 0, 0, 0];
   const lift = [...REST];
   let mouseX = null, frame = 0, last = 0;
 
