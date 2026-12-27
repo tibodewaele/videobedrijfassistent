@@ -2436,36 +2436,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   text-transform: uppercase; text-wrap: balance;
 }
 .kr-title span { color: var(--orange); }
-.kr-sub { max-width: 560px; margin: 28px auto 0; font-size: 17px; line-height: 27px; text-wrap: balance; }
-.kr-hint {
-  margin-top: 16px; font: 600 14px/1.4 var(--font-condensed);
-  letter-spacing: .16em; text-transform: uppercase; color: var(--orange-light);
-}
+.kr-sub { max-width: 680px; margin: 28px auto 0; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.45; font-weight: 400; text-wrap: balance; }
 .kr-hint-touch { display: none; }
 @media (hover: none) { .kr-hint-mouse { display: none; } .kr-hint-touch { display: inline; } }
 
 .kr-row {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
-  width: min(92%, 1240px); margin: 56px auto 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px;
+  width: min(92%, 1280px); margin: 56px auto 0;
 }
-.kr-card { background: var(--card); border: 1px solid var(--border); padding: 28px 24px 24px; }
+.kr-card { container-type: inline-size; }
 .kr-name {
-  font: 400 clamp(38px, 3.4vw, 50px)/.95 var(--font-display);
+  font: 400 clamp(32px, 12.5cqw, 54px)/.95 var(--font-display); color: var(--orange-light);
   letter-spacing: .01em; text-transform: uppercase; text-align: center;
 }
+/* Filmcamera: de omtrek staat als achtergrond, de kraslaag (canvas) tekent dezelfde
+   camera ingekleurd erbovenop. Beide gebruiken een raster van 400 x 370. */
 .kr-zone {
-  position: relative; display: grid; place-items: center; overflow: hidden;
-  min-height: 200px; margin-top: 22px; padding: 24px;
-  background: #0c0704; border: 1px dashed rgba(255,99,33,.45);
+  position: relative; aspect-ratio: 400 / 370;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 370'%3E%3Cg fill='%230c0704' stroke='%23D03E00' stroke-width='2.5' stroke-linejoin='round'%3E%3Ccircle cx='104' cy='72' r='64'/%3E%3Ccircle cx='232' cy='78' r='54'/%3E%3Ccircle cx='104' cy='36' r='11'/%3E%3Ccircle cx='138' cy='61' r='11'/%3E%3Ccircle cx='125' cy='101' r='11'/%3E%3Ccircle cx='83' cy='101' r='11'/%3E%3Ccircle cx='70' cy='61' r='11'/%3E%3Ccircle cx='232' cy='48' r='9'/%3E%3Ccircle cx='260' cy='69' r='9'/%3E%3Ccircle cx='250' cy='102' r='9'/%3E%3Ccircle cx='214' cy='102' r='9'/%3E%3Ccircle cx='204' cy='69' r='9'/%3E%3Cpath d='M330 205 392 168V312L330 275Z'/%3E%3Crect x='12' y='128' width='318' height='228' rx='16'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
   -webkit-user-select: none; user-select: none;
 }
-.kr-text { max-width: 300px; text-align: center; font-size: 19px; line-height: 1.5; font-weight: 500; text-wrap: balance; }
+.kr-answer {
+  position: absolute; inset: 35.5% 18.5% 5% 4.5%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.kr-text { margin-top: 3cqw; padding: 0 3cqw; text-align: center; font-size: clamp(14px, 4.7cqw, 20px); line-height: 1.4; font-weight: 500; text-wrap: balance; }
 /* Verticaal vegen blijft scrollen, dwars vegen krast */
 .kr-foil { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; transition: opacity .5s ease; }
 .kr-card.is-open .kr-foil { opacity: 0; pointer-events: none; }
 /* Alternatief voor toetsenbord: pas zichtbaar bij focus */
 .kr-show {
-  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2;
+  position: absolute; left: 43%; bottom: 8%; transform: translateX(-50%); z-index: 2;
   padding: 9px 16px; border: 0; background: var(--black); color: var(--white); white-space: nowrap;
   font: 600 13px/1 var(--font-condensed); letter-spacing: .14em; text-transform: uppercase;
   opacity: 0; pointer-events: none;
@@ -2474,8 +2475,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .kr-card.is-open .kr-show { display: none; }
 @media (max-width: 899px) {
   .kr { padding: 24px 0 80px; }
-  .kr-row { grid-template-columns: minmax(0, 1fr); width: calc(100% - 48px); max-width: 520px; margin-top: 40px; }
-  .kr-zone { min-height: 170px; }
+  .kr-row { grid-template-columns: minmax(0, 1fr); width: calc(100% - 48px); max-width: 440px; margin-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .kr-foil { transition: none; } }
 </style>
@@ -2483,34 +2483,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="kr" id="excuses" aria-labelledby="kr-kop">
   <div class="kr-head">
     <h2 class="kr-title" id="kr-kop">Content maken staat al maanden<br><span>op je lijstje</span></h2>
-    <p class="kr-sub">Maar het komt er niet van. Meestal om één van deze redenen.</p>
-    <p class="kr-hint">Krab met je <span class="kr-hint-mouse">muis</span><span class="kr-hint-touch">vinger</span> om het resultaat te zien</p>
+    <p class="kr-sub">Maar het komt er niet van. Meestal om één van deze redenen. Krab met je <span class="kr-hint-mouse">muis</span><span class="kr-hint-touch">vinger</span> om te zien of dit ook jouw redenen zijn.</p>
   </div>
   <div class="kr-row">
     <article class="kr-card">
-      <h3 class="kr-name">Geen tijd</h3>
-      <div class="kr-zone"><p class="kr-text">Filmen, monteren en posten vraagt uren die je liever in je zaak steekt.</p></div>
+      <div class="kr-zone">
+        <div class="kr-answer">
+          <h3 class="kr-name">Geen tijd</h3>
+          <p class="kr-text">Filmen, monteren en posten vraagt uren die je liever in je zaak steekt.</p>
+        </div>
+      </div>
     </article>
     <article class="kr-card">
-      <h3 class="kr-name">Geen plan</h3>
-      <div class="kr-zone"><p class="kr-text">Je weet niet goed wat je moet tonen, dus het blijft liggen.</p></div>
+      <div class="kr-zone">
+        <div class="kr-answer">
+          <h3 class="kr-name">Geen plan</h3>
+          <p class="kr-text">Je weet niet goed wat je moet tonen, dus het blijft liggen.</p>
+        </div>
+      </div>
     </article>
     <article class="kr-card">
-      <h3 class="kr-name">Te duur</h3>
-      <div class="kr-zone"><p class="kr-text">Een freelancer is geen vaste partner. Deze is te onvoorspelbaar.</p></div>
+      <div class="kr-zone">
+        <div class="kr-answer">
+          <h3 class="kr-name">Te duur</h3>
+          <p class="kr-text">Een freelancer is geen vaste partner. Deze is te onvoorspelbaar.</p>
+        </div>
+      </div>
     </article>
   </div>
 </section>
 
 <script>
-// Kraskaarten. De tekst staat gewoon in de pagina; het script legt er een kraslaag
-// overheen. Zonder JavaScript is alles dus meteen leesbaar.
+// Kraskaarten in de vorm van een filmcamera. De tekst staat gewoon in de pagina; het
+// script tekent er een ingekleurde camera overheen die je wegkrast. Zonder JavaScript is alles dus meteen leesbaar.
 (() => {
-  const OPEN_AT = 0.5;   // deel dat weggekrast moet zijn voor de rest vanzelf verdwijnt
+  const OPEN_AT = 0.5;   // deel van de camerabody dat weggekrast moet zijn voor de rest vanzelf verdwijnt
   const BRUSH = 24;      // straal van het muntje in px
-  const COLS = 24, ROWS = 12;
+  const COLS = 22, ROWS = 15;
+  const BODY = { x: 12, y: 128, w: 318, h: 228 };   // body op het raster van 400 x 370
 
-  document.querySelectorAll('.kr-card').forEach(card => {
+  document.querySelectorAll('.kr-card').forEach((card, nr) => {
     const zone = card.querySelector('.kr-zone');
     const foil = document.createElement('canvas');
     const ctx = foil.getContext('2d');
@@ -2518,8 +2530,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     foil.className = 'kr-foil';
     foil.setAttribute('aria-hidden', 'true');
     const show = document.createElement('button');
-    show.type = 'button'; show.className = 'kr-show'; show.textContent = 'Toon het antwoord';
-    show.setAttribute('aria-label', 'Toon het antwoord bij ' + card.querySelector('.kr-name').textContent);
+    show.type = 'button'; show.className = 'kr-show'; show.textContent = 'Toon de reden';
+    show.setAttribute('aria-label', 'Toon reden ' + (nr + 1));
     zone.append(foil, show);
 
     let w = 0, h = 0, last = null, started = false;
@@ -2533,24 +2545,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       foil.width = Math.round(w * dpr); foil.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = 'source-over';
-      const g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, '#B53400'); g.addColorStop(.35, '#FF6321');
-      g.addColorStop(.5, '#FF8A54'); g.addColorStop(.65, '#E84C0A'); g.addColorStop(1, '#A83000');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      // fijn patroon, zoals op een echt kraslot
+      ctx.clearRect(0, 0, w, h);
       ctx.save();
-      ctx.translate(w / 2, h / 2); ctx.rotate(-.32);
+      ctx.scale(w / 400, h / 370);
+      const metal = (x0, y0, x1, y1) => {
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, '#B53400'); g.addColorStop(.35, '#FF6321');
+        g.addColorStop(.5, '#FF8A54'); g.addColorStop(.65, '#E84C0A'); g.addColorStop(1, '#A83000');
+        return g;
+      };
+      const disc = (x, y, r, fill) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); };
+      const line = 'rgba(8,4,2,.5)';
+      ctx.lineJoin = 'round'; ctx.strokeStyle = line; ctx.lineWidth = 3;
+
+      // filmspoelen
+      [[104, 72, 64, 36, 11], [232, 78, 54, 30, 9]].forEach(([x, y, r, d, hole]) => {
+        disc(x, y, r, metal(x - r, y - r, x + r, y + r)); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, r - 7, 0, 7); ctx.lineWidth = 1.5; ctx.stroke(); ctx.lineWidth = 3;
+        for (let i = 0; i < 5; i++) {
+          const a = -Math.PI / 2 + i * Math.PI * .4;
+          disc(x + Math.cos(a) * d, y + Math.sin(a) * d, hole, '#1b0d06');
+        }
+        disc(x, y, 8, '#1b0d06'); disc(x, y, 3, '#F0EDE8');
+      });
+      // lens
+      ctx.beginPath(); ctx.moveTo(326, 205); ctx.lineTo(392, 168); ctx.lineTo(392, 312); ctx.lineTo(326, 275); ctx.closePath();
+      ctx.fillStyle = metal(330, 168, 392, 312); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(378, 176); ctx.lineTo(392, 168); ctx.lineTo(392, 312); ctx.lineTo(378, 304); ctx.closePath();
+      ctx.fillStyle = '#1b0d06'; ctx.fill();
+      // body
+      const body = () => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(BODY.x, BODY.y, BODY.w, BODY.h, 16); else ctx.rect(BODY.x, BODY.y, BODY.w, BODY.h); };
+      body(); ctx.fillStyle = metal(12, 128, 330, 356); ctx.fill();
+      ctx.save(); body(); ctx.clip();
+      ctx.translate(171, 242); ctx.rotate(-.32);
       ctx.font = "16px 'Bebas Neue', sans-serif"; ctx.fillStyle = 'rgba(8,4,2,.13)';
-      for (let y = -w; y < w; y += 24) for (let x = -w - (y / 24 % 2) * 36; x < w; x += 74) ctx.fillText('CONTOUR', x, y);
+      for (let y = -240; y < 240; y += 24) for (let x = -260 - (y / 24 % 2) * 36; x < 260; x += 74) ctx.fillText('CONTOUR', x, y);
       ctx.restore();
+      body(); ctx.stroke();
+      // schroefjes en opnamelampje
+      [[30, 146], [30, 338], [312, 338]].forEach(([x, y]) => disc(x, y, 4, line));
+      disc(308, 150, 7, '#F0EDE8'); disc(308, 150, 4, '#D03E00');
+      ctx.font = "600 15px 'Barlow Condensed', sans-serif"; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#F0EDE8'; ctx.fillText('REC', 294, 151);
+      ctx.textAlign = 'center';
+      ctx.font = "54px 'Bebas Neue', sans-serif"; ctx.fillText('KRAB HIER', 171, 245);
+      ctx.restore();
+      // korrel, alleen op de camera zelf
+      ctx.globalCompositeOperation = 'source-atop';
       for (let i = 0; i < w * h / 90; i++) {
         ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.10)' : 'rgba(8,4,2,.10)';
         ctx.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
       }
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = "46px 'Bebas Neue', sans-serif"; ctx.fillStyle = '#F0EDE8';
-      ctx.fillText('KRAB HIER', w / 2, h / 2 + 2);
       ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = '#000';   // volledig dekkend, anders blijft er waas achter
     }
 
     function dab(x, y) {
@@ -2559,10 +2606,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const a = Math.random() * 6.283, r = BRUSH * (.6 + Math.random() * .5);
         ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 2 + Math.random() * 5, 0, 7); ctx.fill();
       }
-      const cw = w / COLS, ch = h / ROWS;
-      for (let c = Math.floor((x - BRUSH) / cw); c <= (x + BRUSH) / cw; c++)
-        for (let r = Math.floor((y - BRUSH) / ch); r <= (y + BRUSH) / ch; r++)
-          if (c >= 0 && r >= 0 && c < COLS && r < ROWS && Math.hypot((c + .5) * cw - x, (r + .5) * ch - y) < BRUSH) hit.add(r * COLS + c);
+      // enkel de body telt mee: daar staat de tekst onder
+      const bx = BODY.x / 400 * w, by = BODY.y / 370 * h, cw = BODY.w / 400 * w / COLS, ch = BODY.h / 370 * h / ROWS;
+      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++)
+        if (Math.hypot(bx + (c + .5) * cw - x, by + (r + .5) * ch - y) < BRUSH) hit.add(r * COLS + c);
     }
     function open() { card.classList.add('is-open'); }
     function scratch(e) {
@@ -2580,7 +2627,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     paint();
     if (document.fonts && document.fonts.load)
-      document.fonts.load("46px 'Bebas Neue'").then(() => { if (!started) paint(); }).catch(() => {});
+      Promise.all([document.fonts.load("54px 'Bebas Neue'"), document.fonts.load("600 15px 'Barlow Condensed'")]).then(() => { if (!started) paint(); }).catch(() => {});
     if ('ResizeObserver' in window) new ResizeObserver(() => {
       if (Math.abs(zone.clientWidth - w) < 1 && Math.abs(zone.clientHeight - h) < 1) return;
       hit.clear(); last = null; paint();
