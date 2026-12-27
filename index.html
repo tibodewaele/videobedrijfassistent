@@ -2217,7 +2217,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   letter-spacing: .01em; text-transform: uppercase;
 }
 .dk-desc {
-  position: absolute; bottom: calc(var(--dk-grow) + 62px); left: var(--dk-pad); right: var(--dk-pad);
+  position: absolute; bottom: calc(var(--dk-grow) + 82px); left: var(--dk-pad); right: var(--dk-pad);
   isolation: isolate; font-size: 15px; line-height: 23px;
 }
 /* Warme waas achter de beschrijving: groeit mee met de lengte van de tekst, houdt die
@@ -2229,16 +2229,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   -webkit-mask-image: linear-gradient(transparent, #000 52px); mask-image: linear-gradient(transparent, #000 52px);
 }
+/* Knop: de hele kaart is de link, dit is het zichtbare deel ervan */
 .dk-more {
-  position: absolute; bottom: 27px; left: var(--dk-pad);
-  display: flex; align-items: center; gap: 14px;
+  position: absolute; bottom: 24px; left: var(--dk-pad);
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px;
+  border-radius: 100px; background: linear-gradient(180deg, #FF6321, #D03E00); color: #fff; white-space: nowrap;
   transform: translateY(calc(-1 * var(--cut)));
-  font: 600 13px/1 var(--font-condensed, 'Barlow Condensed', sans-serif);
-  letter-spacing: .14em; text-transform: uppercase;
+  font: 600 14px/1 var(--font-condensed, 'Barlow Condensed', sans-serif);
+  letter-spacing: .1em; text-transform: uppercase; transition: filter .25s;
 }
-.dk-more::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
-.dk-more span { opacity: 0; transition: opacity .4s ease-out; }
-.dk-card:hover .dk-more span, .dk-card:focus-visible .dk-more span { opacity: 1; }
+.dk-more::after { content: '\2192'; font-family: var(--font-body, sans-serif); letter-spacing: 0; transition: transform .25s; }
+.dk-card:hover .dk-more, .dk-card:focus-visible .dk-more { filter: brightness(1.1); }
+.dk-card:hover .dk-more::after, .dk-card:focus-visible .dk-more::after { transform: translateX(4px); }
 /* Focusrand binnen de kaart, want clip-path knipt alles erbuiten weg */
 .dk-card:focus-visible { outline: none; }
 .dk-card:focus-visible::after {
@@ -2247,10 +2249,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 }
 
 @media (max-width: 1400px) { .dk { --dk-pad: 20px; } .dk-desc { font-size: 14px; line-height: 20px; } }
+@media (min-width: 1200px) and (max-width: 1400px) { .dk-more { gap: 7px; padding: 12px 13px; font-size: 13px; letter-spacing: .03em; } }
 @media (max-width: 1199px), (hover: none) {
   .dk-card, .dk-card:first-child { --lift: var(--dk-grow); height: var(--dk-rest); }
-  .dk-desc { bottom: 62px; }
-  .dk-more span { opacity: 1; }
+  .dk-desc { bottom: 84px; }
 }
 /* Vijf kaarten op kleinere schermen: 3 + 2, daarna 2 + 2 + 1, daarna onder elkaar */
 @media (max-width: 1199px) {
@@ -2270,7 +2272,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   .dk-row { grid-template-columns: minmax(0, 1fr); }
   .dk-card, .dk-card:nth-child(n+4), .dk-card:last-child { grid-column: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .dk-more span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dk-more, .dk-more::after { transition: none; } }
 </style>
 
 <section class="dk" id="wat-we-maken" aria-labelledby="dk-kop">
@@ -2282,15 +2284,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <div class="dk-row">
-    <a class="dk-card" href="#contact">
+    <a class="dk-card" href="/voorbeelden/video-advertenties">
       <div class="dk-media">
         <video class="dk-slide is-on" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/flowkify.webp" data-src="project-assets/videos-web/dienstenkaarten/flowkify.mp4"></video>
       </div>
       <h3 class="dk-name">Video-<br>advertenties</h3>
       <p class="dk-desc">Video-advertenties gericht op conversie. Deze brengen jouw potentiële klant recht naar jouw site of social media pagina. Ze bevatten een sterke hook en een krachtige call to action.</p>
-      <span class="dk-more"><span>Lees meer</span></span>
+      <span class="dk-more">Enkele voorbeelden</span>
     </a>
-    <a class="dk-card" href="#contact">
+    <a class="dk-card" href="/voorbeelden/foto-advertenties">
       <div class="dk-media">
         <img class="dk-slide is-on" src="project-assets/images/dienstenkaarten/cas-regio-gent.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
         <img class="dk-slide" src="project-assets/images/dienstenkaarten/cas-badkamer.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
@@ -2298,18 +2300,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <h3 class="dk-name">Foto-<br>advertenties</h3>
       <p class="dk-desc">Sterke beelden met nog sterkere teksten. Zo ontdekken we waar jouw klant geïnteresseerd in is.</p>
-      <span class="dk-more"><span>Lees meer</span></span>
+      <span class="dk-more">Enkele voorbeelden</span>
     </a>
-    <a class="dk-card" href="#contact">
+    <a class="dk-card" href="/voorbeelden/social-videos">
       <div class="dk-media">
         <video class="dk-slide is-on" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-feest.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-feest.mp4"></video>
         <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cas-social.webp" data-src="project-assets/videos-web/dienstenkaarten/cas-social.mp4"></video>
       </div>
       <h3 class="dk-name">Social<br>video's</h3>
       <p class="dk-desc">Dagelijkse reels om het vertrouwen in jouw bedrijf, product of dienst te versterken.</p>
-      <span class="dk-more"><span>Lees meer</span></span>
+      <span class="dk-more">Enkele voorbeelden</span>
     </a>
-    <a class="dk-card" href="#contact">
+    <a class="dk-card" href="/voorbeelden/ai-animaties">
       <div class="dk-media dk-media-anim">
         <video class="dk-slide is-on" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cas-animatie-badkamer.webp" data-src="project-assets/videos-web/dienstenkaarten/cas-animatie-badkamer.mp4"></video>
         <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-presenteren.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-presenteren.mp4"></video>
@@ -2318,13 +2320,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <h3 class="dk-name">AI<br>animaties</h3>
       <p class="dk-desc">Heel snelle animaties die jouw boodschap in max. 10 seconden overbrengen. Snelheid is de sleutel tot succes!</p>
-      <span class="dk-more"><span>Lees meer</span></span>
+      <span class="dk-more">Enkele voorbeelden</span>
     </a>
-    <a class="dk-card" href="#contact">
+    <a class="dk-card" href="/voorbeelden/leadgeneratie">
       <div class="dk-media"><!-- VOORBEELD 5: leadgeneratie, Google & Meta Ads --></div>
       <h3 class="dk-name">Leadgeneratie<br>Google en Meta ads</h3>
       <p class="dk-desc">Professionele strategische ondersteuning bij het bereiken van jouw ideale doelpubliek.</p>
-      <span class="dk-more"><span>Lees meer</span></span>
+      <span class="dk-more">Enkele voorbeelden</span>
     </a>
   </div>
 </section>

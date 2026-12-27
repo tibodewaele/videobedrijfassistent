@@ -1,0 +1,23 @@
+/* Gedeelde stijl van de voorbeeldpagina's */
+:root { --black: #080402; --orange: #D03E00; --orange-light: #FF6321; --white: #F0EDE8; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+  background: radial-gradient(90% 60% at 50% 110%, rgba(208,62,0,.35), transparent) var(--black);
+  color: var(--white); font: 400 18px/1.6 'Barlow', sans-serif;
+}
+.kop { padding: 28px clamp(24px, 4vw, 48px); }
+.kop img { display: block; width: clamp(128px, 16vw, 210px); height: auto; }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px 96px; text-align: center; }
+.label { font: 600 15px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--orange-light); }
+h1 { margin: 16px 0 22px; font: 400 clamp(46px, 8vw, 104px)/.92 'Bebas Neue', sans-serif; text-transform: uppercase; }
+main p.uitleg { max-width: 520px; text-wrap: balance; }
+.knoppen { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 36px; }
+.knop {
+  padding: 18px 30px; border-radius: 100px; border: 1px solid transparent; color: #fff; text-decoration: none;
+  background: linear-gradient(180deg, #FF6321, #D03E00);
+  font: 600 15px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; transition: filter .2s;
+}
+.knop.stil { background: none; border-color: rgba(240,237,232,.35); }
+.knop:hover { filter: brightness(1.12); }
+.knop:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
