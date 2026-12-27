@@ -2271,7 +2271,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="dk-label">Meer leads <span class="dk-toggle" aria-hidden="true"></span></p>
     <h2 class="dk-title" id="dk-kop">Je klanten zien je concurrenten elke dag.<br><span>Maar jij bent onzichtbaar.</span></h2>
     <p class="dk-sub">5 soorten content, een volledige contentkalender en een leadgeneratiesysteem dat jou meer klanten oplevert. Wie heeft er gekeken en hoelang?</p>
-    <p class="dk-sub dk-sub-lg">Jij hoeft zelfs je smartphone niet aan te raken.</p>
+    <p class="dk-sub dk-sub-lg">Ontdek hieronder de excuses die elke ondernemer gebruikt om content maken uit te stellen.</p>
   </div>
 
   <div class="dk-row">
@@ -2422,6 +2422,169 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; sync(); }, { threshold: 0.15 }).observe(media);
     document.addEventListener('visibilitychange', sync);
+  });
+})();
+</script>
+
+<!-- KRASKAARTEN -->
+<style>
+.kr { position: relative; padding: 40px 0 130px; color: var(--white); font-family: var(--font-body); }
+.kr-head, .kr-row { position: relative; z-index: 1; }
+.kr-head { text-align: center; padding: 0 24px; }
+.kr-title {
+  font: 700 clamp(40px, 5vw, 64px)/.95 var(--font-display);
+  text-transform: uppercase; text-wrap: balance;
+}
+.kr-title span { color: var(--orange); }
+.kr-sub { max-width: 560px; margin: 28px auto 0; font-size: 17px; line-height: 27px; text-wrap: balance; }
+.kr-hint {
+  margin-top: 16px; font: 600 14px/1.4 var(--font-condensed);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--orange-light);
+}
+.kr-hint-touch { display: none; }
+@media (hover: none) { .kr-hint-mouse { display: none; } .kr-hint-touch { display: inline; } }
+
+.kr-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  width: min(92%, 1240px); margin: 56px auto 0;
+}
+.kr-card { background: var(--card); border: 1px solid var(--border); padding: 28px 24px 24px; }
+.kr-name {
+  font: 400 clamp(38px, 3.4vw, 50px)/.95 var(--font-display);
+  letter-spacing: .01em; text-transform: uppercase; text-align: center;
+}
+.kr-zone {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  min-height: 200px; margin-top: 22px; padding: 24px;
+  background: #0c0704; border: 1px dashed rgba(255,99,33,.45);
+  -webkit-user-select: none; user-select: none;
+}
+.kr-text { max-width: 300px; text-align: center; font-size: 19px; line-height: 1.5; font-weight: 500; text-wrap: balance; }
+/* Verticaal vegen blijft scrollen, dwars vegen krast */
+.kr-foil { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; transition: opacity .5s ease; }
+.kr-card.is-open .kr-foil { opacity: 0; pointer-events: none; }
+/* Alternatief voor toetsenbord: pas zichtbaar bij focus */
+.kr-show {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2;
+  padding: 9px 16px; border: 0; background: var(--black); color: var(--white); white-space: nowrap;
+  font: 600 13px/1 var(--font-condensed); letter-spacing: .14em; text-transform: uppercase;
+  opacity: 0; pointer-events: none;
+}
+.kr-show:focus-visible { opacity: 1; outline: 3px solid var(--white); }
+.kr-card.is-open .kr-show { display: none; }
+@media (max-width: 899px) {
+  .kr { padding: 24px 0 80px; }
+  .kr-row { grid-template-columns: minmax(0, 1fr); width: calc(100% - 48px); max-width: 520px; margin-top: 40px; }
+  .kr-zone { min-height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { .kr-foil { transition: none; } }
+</style>
+
+<section class="kr" id="excuses" aria-labelledby="kr-kop">
+  <div class="kr-head">
+    <h2 class="kr-title" id="kr-kop">Content maken staat al maanden<br><span>op je lijstje</span></h2>
+    <p class="kr-sub">Maar het komt er niet van. Meestal om één van deze redenen.</p>
+    <p class="kr-hint">Krab met je <span class="kr-hint-mouse">muis</span><span class="kr-hint-touch">vinger</span> om het resultaat te zien</p>
+  </div>
+  <div class="kr-row">
+    <article class="kr-card">
+      <h3 class="kr-name">Geen tijd</h3>
+      <div class="kr-zone"><p class="kr-text">Filmen, monteren en posten vraagt uren die je liever in je zaak steekt.</p></div>
+    </article>
+    <article class="kr-card">
+      <h3 class="kr-name">Geen plan</h3>
+      <div class="kr-zone"><p class="kr-text">Je weet niet goed wat je moet tonen, dus het blijft liggen.</p></div>
+    </article>
+    <article class="kr-card">
+      <h3 class="kr-name">Te duur</h3>
+      <div class="kr-zone"><p class="kr-text">Een freelancer is geen vaste partner. Deze is te onvoorspelbaar.</p></div>
+    </article>
+  </div>
+</section>
+
+<script>
+// Kraskaarten. De tekst staat gewoon in de pagina; het script legt er een kraslaag
+// overheen. Zonder JavaScript is alles dus meteen leesbaar.
+(() => {
+  const OPEN_AT = 0.5;   // deel dat weggekrast moet zijn voor de rest vanzelf verdwijnt
+  const BRUSH = 24;      // straal van het muntje in px
+  const COLS = 24, ROWS = 12;
+
+  document.querySelectorAll('.kr-card').forEach(card => {
+    const zone = card.querySelector('.kr-zone');
+    const foil = document.createElement('canvas');
+    const ctx = foil.getContext('2d');
+    if (!ctx) return;
+    foil.className = 'kr-foil';
+    foil.setAttribute('aria-hidden', 'true');
+    const show = document.createElement('button');
+    show.type = 'button'; show.className = 'kr-show'; show.textContent = 'Toon het antwoord';
+    show.setAttribute('aria-label', 'Toon het antwoord bij ' + card.querySelector('.kr-name').textContent);
+    zone.append(foil, show);
+
+    let w = 0, h = 0, last = null, started = false;
+    const hit = new Set();
+
+    function paint() {
+      const box = zone.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = zone.clientWidth; h = zone.clientHeight;
+      if (!box.width) return;
+      foil.width = Math.round(w * dpr); foil.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#B53400'); g.addColorStop(.35, '#FF6321');
+      g.addColorStop(.5, '#FF8A54'); g.addColorStop(.65, '#E84C0A'); g.addColorStop(1, '#A83000');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      // fijn patroon, zoals op een echt kraslot
+      ctx.save();
+      ctx.translate(w / 2, h / 2); ctx.rotate(-.32);
+      ctx.font = "16px 'Bebas Neue', sans-serif"; ctx.fillStyle = 'rgba(8,4,2,.13)';
+      for (let y = -w; y < w; y += 24) for (let x = -w - (y / 24 % 2) * 36; x < w; x += 74) ctx.fillText('CONTOUR', x, y);
+      ctx.restore();
+      for (let i = 0; i < w * h / 90; i++) {
+        ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.10)' : 'rgba(8,4,2,.10)';
+        ctx.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
+      }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = "46px 'Bebas Neue', sans-serif"; ctx.fillStyle = '#F0EDE8';
+      ctx.fillText('KRAB HIER', w / 2, h / 2 + 2);
+      ctx.globalCompositeOperation = 'destination-out';
+    }
+
+    function dab(x, y) {
+      ctx.beginPath(); ctx.arc(x, y, BRUSH * .78, 0, 7); ctx.fill();
+      for (let i = 0; i < 7; i++) {           // rafelige rand
+        const a = Math.random() * 6.283, r = BRUSH * (.6 + Math.random() * .5);
+        ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 2 + Math.random() * 5, 0, 7); ctx.fill();
+      }
+      const cw = w / COLS, ch = h / ROWS;
+      for (let c = Math.floor((x - BRUSH) / cw); c <= (x + BRUSH) / cw; c++)
+        for (let r = Math.floor((y - BRUSH) / ch); r <= (y + BRUSH) / ch; r++)
+          if (c >= 0 && r >= 0 && c < COLS && r < ROWS && Math.hypot((c + .5) * cw - x, (r + .5) * ch - y) < BRUSH) hit.add(r * COLS + c);
+    }
+    function open() { card.classList.add('is-open'); }
+    function scratch(e) {
+      const b = foil.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+      started = true;
+      const from = last || { x, y }, n = Math.max(1, Math.ceil(Math.hypot(x - from.x, y - from.y) / 7));
+      for (let i = 1; i <= n; i++) dab(from.x + (x - from.x) * i / n, from.y + (y - from.y) * i / n);
+      last = { x, y };
+      if (hit.size / (COLS * ROWS) > OPEN_AT) open();
+    }
+    foil.addEventListener('pointerdown', e => { last = null; scratch(e); });
+    foil.addEventListener('pointermove', scratch);
+    ['pointerleave', 'pointercancel', 'pointerup'].forEach(t => foil.addEventListener(t, () => { last = null; }));
+    show.addEventListener('click', open);
+
+    paint();
+    if (document.fonts && document.fonts.load)
+      document.fonts.load("46px 'Bebas Neue'").then(() => { if (!started) paint(); }).catch(() => {});
+    if ('ResizeObserver' in window) new ResizeObserver(() => {
+      if (Math.abs(zone.clientWidth - w) < 1 && Math.abs(zone.clientHeight - h) < 1) return;
+      hit.clear(); last = null; paint();
+    }).observe(zone);
   });
 })();
 </script>
@@ -3644,7 +3807,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (window.matchMedia('(max-width: 900px)').matches ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const targets = ['.services-slider-section', '.uitwerking-section', '.portfolio-section', '.dk'];
+  const targets = ['.services-slider-section', '.uitwerking-section', '.portfolio-section', '.dk', '.kr'];
   let seed = 20260831;
   const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 
