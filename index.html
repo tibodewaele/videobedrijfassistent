@@ -2227,6 +2227,266 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
+<!-- DIENSTENKAARTEN -->
+<style>
+.dk {
+  --dk-rest: 442px;   /* hoogte in rust */
+  --dk-grow: 59px;    /* maximale groei per kant */
+  --dk-pad: 25px;
+  --dk-radius: 0px;
+  position: relative;
+  padding: 120px 0;
+  color: var(--white, #F0EDE8);
+  font-family: var(--font-body, 'Barlow', sans-serif);
+}
+.dk *, .dk *::before, .dk *::after { box-sizing: border-box; }
+.dk p, .dk h2, .dk h3 { margin: 0; }
+
+.dk-head, .dk-row { position: relative; z-index: 1; }
+.dk-head { text-align: center; padding: 0 24px; }
+.dk-label {
+  display: inline-flex; align-items: center; gap: 16px;
+  font: 600 14px/1 var(--font-condensed, 'Barlow Condensed', sans-serif);
+  letter-spacing: .18em; text-transform: uppercase;
+}
+.dk-toggle {
+  position: relative; width: 56px; height: 32px;
+  border-radius: 16px; background: var(--orange, #D03E00);
+}
+.dk-toggle::after {
+  content: ''; position: absolute; top: 4px; right: 4px;
+  width: 24px; height: 24px; border-radius: 50%; background: var(--white, #F0EDE8);
+}
+.dk-title {
+  margin-top: 32px !important;
+  font: 700 clamp(40px, 5vw, 64px)/.95 var(--font-display, 'Bebas Neue', sans-serif);
+  text-transform: uppercase;
+}
+.dk-title span { color: var(--orange, #D03E00); }
+.dk-sub { max-width: 400px; margin: 28px auto 0 !important; font-size: 17px; line-height: 27px; }
+
+.dk-row {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  width: min(83%, 1474px); margin: 80px auto 0;
+}
+
+/* De kaart heeft altijd haar maximale hoogte; clip-path toont er een deel van.
+   Zo verspringt de pagina nooit. --lift loopt van 0px tot --dk-grow. */
+.dk-card {
+  --lift: 0px;
+  --cut: calc(var(--dk-grow) - var(--lift));
+  position: relative; display: block; overflow: hidden;
+  height: calc(var(--dk-rest) + 2 * var(--dk-grow));
+  clip-path: inset(var(--cut) 0 round var(--dk-radius));
+  color: #fff; text-decoration: none; cursor: pointer;
+}
+.dk-card:first-child { --lift: 29px; }
+.dk-media { position: absolute; inset: 0; z-index: 0; background: linear-gradient(160deg, #8a320b, #4a1d0a); }
+.dk-media img, .dk-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dk-media::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(rgba(8,4,2,.62), transparent 40%);
+}
+/* Warme waas onderaan: houdt de beschrijving leesbaar boven tekst in de ads zelf,
+   en laat de onderrand afsteken tegen de zwarte pagina. */
+.dk-media::before {
+  content: ''; position: absolute; inset: 50% 0 0; z-index: 1;
+  background: linear-gradient(rgba(44,20,9,.62), rgba(62,27,11,.80));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(transparent, #000 15%); mask-image: linear-gradient(transparent, #000 15%);
+}
+/* Slides: de volgende schuift van rechts binnen, de vorige verdwijnt links */
+.dk-media .dk-slide { position: absolute; inset: 0; transform: translateX(100%); visibility: hidden; }
+.dk-media .dk-slide.is-on { transform: none; visibility: visible; }
+.dk-media .dk-slide.is-off { transform: translateX(-100%); visibility: visible; }
+.dk-media .dk-slide.is-on, .dk-media .dk-slide.is-off { transition: transform .7s cubic-bezier(.65,0,.2,1); }
+.dk-name {
+  position: absolute; top: var(--dk-pad); left: var(--dk-pad); right: var(--dk-pad);
+  transform: translateY(var(--cut));
+  font: 400 clamp(26px, 2.6vw, 42px)/.95 var(--font-display, 'Bebas Neue', sans-serif);
+  letter-spacing: .01em; text-transform: uppercase;
+}
+.dk-desc {
+  position: absolute; top: calc(50% + 71px); left: var(--dk-pad); right: var(--dk-pad);
+  font-size: 15px; line-height: 25px;
+}
+.dk-more {
+  position: absolute; bottom: 27px; left: var(--dk-pad);
+  display: flex; align-items: center; gap: 14px;
+  transform: translateY(calc(-1 * var(--cut)));
+  font: 600 13px/1 var(--font-condensed, 'Barlow Condensed', sans-serif);
+  letter-spacing: .14em; text-transform: uppercase;
+}
+.dk-more::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.dk-more span { opacity: 0; transition: opacity .4s ease-out; }
+.dk-card:hover .dk-more span, .dk-card:focus-visible .dk-more span { opacity: 1; }
+/* Focusrand binnen de kaart, want clip-path knipt alles erbuiten weg */
+.dk-card:focus-visible { outline: none; }
+.dk-card:focus-visible::after {
+  content: ''; position: absolute; inset: var(--cut) 0;
+  border: 3px solid var(--orange-light, #FF6321);
+}
+
+@media (max-width: 1300px) { .dk-row { width: calc(100% - 48px); } }
+@media (max-width: 999px), (hover: none) {
+  .dk-card, .dk-card:first-child { --lift: var(--dk-grow); height: var(--dk-rest); }
+  .dk-more span { opacity: 1; }
+}
+@media (max-width: 999px) { .dk-row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 56px; } .dk-name { font-size: 34px; } }
+@media (max-width: 599px) { .dk { --dk-rest: 400px; padding: 80px 0; } .dk-row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .dk-more span { transition: none; } }
+</style>
+
+<section class="dk" id="wat-we-maken" aria-labelledby="dk-kop">
+  <div class="dk-head">
+    <p class="dk-label">Meer leads <span class="dk-toggle" aria-hidden="true"></span></p>
+    <h2 class="dk-title" id="dk-kop">Geen losse content,<br><span>maar ads die klanten opleveren.</span></h2>
+    <p class="dk-sub">Vier diensten die elkaar versterken, van het eerste idee tot de lead in je inbox.</p>
+  </div>
+
+  <div class="dk-row">
+    <a class="dk-card" href="#contact">
+      <div class="dk-media">
+        <video class="dk-slide is-on" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/flowkify.webp" data-src="project-assets/videos-web/dienstenkaarten/flowkify.mp4"></video>
+      </div>
+      <h3 class="dk-name">Video<br>advertenties</h3>
+      <p class="dk-desc">Scripts, opnames en montage, gericht op conversie.</p>
+      <span class="dk-more"><span>Lees meer</span></span>
+    </a>
+    <a class="dk-card" href="#contact">
+      <div class="dk-media">
+        <img class="dk-slide is-on" src="project-assets/images/dienstenkaarten/cas-regio-gent.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
+        <img class="dk-slide" src="project-assets/images/dienstenkaarten/cas-badkamer.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
+        <img class="dk-slide" src="project-assets/images/dienstenkaarten/cas-warmtepomp.webp" alt="" width="900" height="1600" loading="lazy" decoding="async">
+      </div>
+      <h3 class="dk-name">Foto<br>ads</h3>
+      <p class="dk-desc">Sterke beelden die stoppen met scrollen en aanzetten tot klikken.</p>
+      <span class="dk-more"><span>Lees meer</span></span>
+    </a>
+    <a class="dk-card" href="#contact">
+      <div class="dk-media">
+        <video class="dk-slide is-on" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-feest.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-feest.mp4"></video>
+        <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cas-social.webp" data-src="project-assets/videos-web/dienstenkaarten/cas-social.mp4"></video>
+        <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-presenteren.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-presenteren.mp4"></video>
+        <video class="dk-slide" muted playsinline preload="none" poster="project-assets/videos-web/dienstenkaarten/cyberdeck-meeting.webp" data-src="project-assets/videos-web/dienstenkaarten/cyberdeck-meeting.mp4"></video>
+      </div>
+      <h3 class="dk-name">Social<br>video's</h3>
+      <p class="dk-desc">Korte video's en animaties die je merk zichtbaar houden.</p>
+      <span class="dk-more"><span>Lees meer</span></span>
+    </a>
+    <a class="dk-card" href="#contact">
+      <div class="dk-media"><!-- VOORBEELD 4: leadgeneratie, Google & Meta Ads --></div>
+      <h3 class="dk-name">Leadgeneratie<br>Google &amp; Meta Ads</h3>
+      <p class="dk-desc">Campagnes die de juiste mensen bereiken en leads binnenbrengen.</p>
+      <span class="dk-more"><span>Lees meer</span></span>
+    </a>
+  </div>
+</section>
+
+<script>
+(() => {
+  const row = document.querySelector('.dk-row');
+  if (!row) return;
+  const cards = [...row.querySelectorAll('.dk-card')];
+  const wave = matchMedia('(min-width: 1000px) and (hover: hover)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const GROW = 59;     // px per kant, gelijk aan --dk-grow
+  const REACH = 2.05;  // bereik van de golf, in kaartbreedtes
+  const TAU = 110;     // naijlen in ms
+  const REST = [29, 0, 0, 0];
+  const lift = [...REST];
+  let mouseX = null, frame = 0, last = 0;
+
+  function targets() {
+    if (mouseX === null) return REST;
+    const boxes = cards.map(c => c.getBoundingClientRect());
+    const reach = (boxes[1].left - boxes[0].left) * REACH;
+    return boxes.map(b => {
+      const d = Math.min(Math.abs(mouseX - (b.left + b.width / 2)) / reach, 1);
+      return GROW * (1 + Math.cos(Math.PI * d)) / 2;
+    });
+  }
+  function tick(now) {
+    const k = calm.matches ? 1 : 1 - Math.exp(-Math.min(now - last, 50) / TAU);
+    last = now;
+    let busy = false;
+    targets().forEach((t, i) => {
+      lift[i] += (t - lift[i]) * k;
+      if (Math.abs(t - lift[i]) < 0.1) lift[i] = t; else busy = true;
+      cards[i].style.setProperty('--lift', lift[i].toFixed(2) + 'px');
+    });
+    frame = busy ? requestAnimationFrame(tick) : 0;
+  }
+  function start() {
+    if (!wave.matches || frame) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+  function reset() { mouseX = null; start(); }
+
+  row.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    mouseX = e.clientX; start();
+  });
+  row.addEventListener('pointerleave', reset);
+  row.addEventListener('focusin', e => {
+    const card = e.target.closest('.dk-card');
+    if (!card || !card.matches(':focus-visible')) return;
+    const b = card.getBoundingClientRect();
+    mouseX = b.left + b.width / 2; start();
+  });
+  row.addEventListener('focusout', reset);
+  wave.addEventListener('change', () => {
+    cancelAnimationFrame(frame); frame = 0; mouseX = null;
+    REST.forEach((v, i) => { lift[i] = v; cards[i].style.removeProperty('--lift'); });
+  });
+})();
+
+// Media in de kaarten: laadt en speelt alleen wanneer de sectie in beeld is.
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (calm.matches || !('IntersectionObserver' in window)) return;  // dan blijft het eerste beeld staan
+  document.querySelectorAll('.dk-media').forEach(media => {
+    const slides = [...media.querySelectorAll('.dk-slide')];
+    if (!slides.length) return;
+    let at = 0, timer = 0, seen = false;
+
+    const load = el => { if (el.dataset.src && !el.src) el.src = el.dataset.src; };
+    function run() {
+      clearTimeout(timer);
+      const el = slides[at];
+      if (el.tagName === 'VIDEO') {
+        load(el); el.muted = true;
+        el.play().catch(() => {});
+      }
+      if (slides.length > 1) {
+        load(slides[(at + 1) % slides.length]);
+        timer = setTimeout(next, el.tagName === 'VIDEO' ? 7000 : 4000);
+      }
+    }
+    function next() {
+      const old = slides[at];
+      at = (at + 1) % slides.length;
+      const el = slides[at];
+      slides.forEach(s => s.classList.remove('is-off'));
+      if (el.tagName === 'VIDEO' && el.readyState) el.currentTime = 0;
+      void el.offsetWidth;
+      old.classList.replace('is-on', 'is-off');
+      el.classList.add('is-on');
+      setTimeout(() => { old.classList.remove('is-off'); if (old.pause) old.pause(); }, 750);
+      run();
+    }
+    if (slides.length === 1) slides[0].loop = true;
+    function sync() {
+      if (seen && !document.hidden) run();
+      else { clearTimeout(timer); slides.forEach(s => s.pause && s.pause()); }
+    }
+    new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; sync(); }, { threshold: 0.15 }).observe(media);
+    document.addEventListener('visibilitychange', sync);
+  });
+})();
+</script>
+
 <!-- SERVICES SLIDER -->
 <section id="diensten" class="services-slider-section">
   <div class="services-slider-header reveal">
@@ -3445,7 +3705,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (window.matchMedia('(max-width: 900px)').matches ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const targets = ['.services-slider-section', '.uitwerking-section', '.portfolio-section'];
+  const targets = ['.services-slider-section', '.uitwerking-section', '.portfolio-section', '.dk'];
   let seed = 20260831;
   const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 
