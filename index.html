@@ -3438,16 +3438,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   .faq-item[open]::details-content { height: auto; }
 }
 .faq-vraag {
-  position: relative; margin-top: 120px; padding: 36px; border: 1px solid rgba(255,99,33,.32); border-radius: 18px;
+  position: relative; margin-top: 88px; padding: 36px; border: 1px solid rgba(255,99,33,.32); border-radius: 18px;
   background: rgba(20,10,5,.85); box-shadow: 0 40px 110px -50px rgba(208,62,0,.7);
 }
 /* foto van Tibo, half over de rechterbovenhoek */
 .faq-foto {
-  position: absolute; top: -104px; right: -44px; width: 176px; height: auto; pointer-events: none;
-  filter: drop-shadow(0 16px 28px rgba(0,0,0,.55)); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1);
+  position: absolute; top: -42px; right: -26px; width: 108px; height: 108px; border-radius: 50%; pointer-events: none;
+  background: #fff; box-shadow: 0 12px 26px rgba(0,0,0,.5); transition: opacity 2.4s ease .3s, transform 2.4s ease .3s;
 }
-.faq-foto.wacht { opacity: 0; transform: translateY(26px) scale(.94); }
-.faq-vraag label { display: block; padding-right: 112px; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.4; font-weight: 600; text-wrap: balance; }
+.faq-foto.wacht { opacity: 0; transform: translateY(10px); }
+.faq-vraag label { display: block; padding-right: 60px; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.4; font-weight: 600; text-wrap: balance; }
 .faq-vraag textarea {
   display: block; width: 100%; min-height: 116px; margin: 24px 0 18px; padding: 16px 18px; resize: vertical;
   border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: var(--black); color: var(--white);
@@ -3467,9 +3467,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   .faq-lijst { margin-top: 32px; }
   .faq-item summary { padding: 20px 0; }
   .faq-antwoord { padding: 0 24px 24px 0; font-size: 17px; }
-  .faq-vraag { margin-top: 104px; padding: 26px 20px; }
-  .faq-foto { width: 124px; top: -80px; right: -12px; }
-  .faq-vraag label { padding-right: 92px; }
+  .faq-vraag { margin-top: 76px; padding: 26px 20px; }
+  .faq-foto { width: 84px; height: 84px; top: -36px; right: -10px; }
+  .faq-vraag label { padding-right: 58px; }
 }
 @media (prefers-reduced-motion: reduce) { .faq-item::details-content, .faq-item summary::after, .faq-foto { transition: none; } }
 </style>
@@ -3516,7 +3516,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     </div>
     <form class="faq-vraag" id="faqVraag" action="https://wa.me/32492528448" method="get" target="_blank">
-      <img class="faq-foto" src="project-assets/images/tibo.webp" width="416" height="464" alt="Tibo van Contour Agency" loading="lazy">
+      <img class="faq-foto" src="project-assets/images/tibo-wit.webp" width="320" height="320" alt="Tibo van Contour Agency" loading="lazy">
       <label for="faqTekst">Stel je vraag rechtstreeks aan Tibo en krijg binnen de 5 uur antwoord.</label>
       <textarea id="faqTekst" name="text" required maxlength="1000" placeholder="Typ hier je vraag"></textarea>
       <button type="submit">
