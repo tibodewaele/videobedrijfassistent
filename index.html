@@ -3363,7 +3363,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (window.matchMedia('(max-width: 900px)').matches ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const targets = ['.services-slider-section', '.dk', '.kr', '.iv'];
+  const targets = ['.services-slider-section', '.dk', '.kr', '.iv', '.faq'];
   let seed = 20260831;
   const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 
@@ -3392,6 +3392,136 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       field.appendChild(s);
     }
     host.insertBefore(field, host.firstChild);
+  });
+})();
+</script>
+
+<!-- FAQ -->
+<style>
+.faq { position: relative; padding: 110px 0 120px; border-top: 1px solid var(--border); color: var(--white); font-family: var(--font-body); scroll-margin-top: 40px; }
+.faq-binnen { position: relative; z-index: 1; width: min(calc(100% - 48px), 860px); margin: 0 auto; }
+.faq-title { text-align: center; font: 700 clamp(40px, 5vw, 64px)/.95 var(--font-display); text-transform: uppercase; }
+.faq-title span { color: var(--orange); }
+.faq-lijst { margin-top: 48px; border-top: 1px solid rgba(255,255,255,.14); interpolate-size: allow-keywords; }
+.faq-item { border-bottom: 1px solid rgba(255,255,255,.14); }
+.faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 24px 4px; cursor: pointer; list-style: none;
+  font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; font-weight: 600; transition: color .2s;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: ""; flex: none; width: 18px; height: 18px;
+  background: linear-gradient(var(--orange-light) 0 0) center / 100% 2px no-repeat, linear-gradient(var(--orange-light) 0 0) center / 2px 100% no-repeat;
+  transition: transform .3s;
+}
+.faq-item[open] summary { color: var(--orange-light); }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 2px; }
+@media (hover: hover) { .faq-item summary:hover { color: var(--orange-light); } }
+.faq-antwoord { padding: 0 60px 28px 4px; font-size: 18px; line-height: 1.6; }
+.faq-antwoord p + p, .faq-antwoord ul + p { margin-top: 14px; }
+.faq-antwoord ul { list-style: none; margin: 0; padding: 0; }
+.faq-antwoord li { position: relative; padding: 4px 0 4px 22px; }
+.faq-antwoord li::before { content: ""; position: absolute; left: 0; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.faq-antwoord a { color: var(--orange-light); text-underline-offset: 3px; }
+/* zachtjes openvallen waar de browser het kan, anders gewoon meteen open */
+@supports selector(::details-content) {
+  .faq-item::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
+  .faq-item[open]::details-content { height: auto; }
+}
+.faq-vraag {
+  margin-top: 64px; padding: 36px; border: 1px solid rgba(255,99,33,.32); border-radius: 18px;
+  background: rgba(20,10,5,.85); box-shadow: 0 40px 110px -50px rgba(208,62,0,.7);
+}
+.faq-vraag label { display: block; text-align: center; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.4; font-weight: 600; text-wrap: balance; }
+.faq-vraag textarea {
+  display: block; width: 100%; min-height: 116px; margin: 24px 0 18px; padding: 16px 18px; resize: vertical;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: var(--black); color: var(--white);
+  font: 400 17px/1.5 var(--font-body);
+}
+.faq-vraag textarea::placeholder { color: rgba(240,237,232,.6); }
+.faq-vraag textarea:focus { outline: 2px solid var(--orange-light); outline-offset: 1px; }
+.faq-vraag button {
+  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 18px 24px;
+  border: 0; border-radius: 100px; background: #25D366; color: #06240f; cursor: pointer;
+  font: 700 16px/1.2 var(--font-condensed); letter-spacing: .12em; text-transform: uppercase; transition: filter .2s;
+}
+.faq-vraag button:hover { filter: brightness(1.08); }
+.faq-vraag button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+@media (max-width: 768px) {
+  .faq { padding: 72px 0 80px; }
+  .faq-lijst { margin-top: 32px; }
+  .faq-item summary { padding: 20px 0; }
+  .faq-antwoord { padding: 0 24px 24px 0; font-size: 17px; }
+  .faq-vraag { margin-top: 48px; padding: 26px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .faq-item::details-content, .faq-item summary::after { transition: none; } }
+</style>
+
+<section class="faq" id="faq" aria-labelledby="faq-kop">
+  <div class="faq-binnen">
+    <h2 class="faq-title" id="faq-kop">Twijfel je <span>nog?</span></h2>
+    <div class="faq-lijst">
+    <details class="faq-item">
+      <summary>Wat kost dit?</summary>
+      <div class="faq-antwoord"><p>Je krijgt één vaste prijs voor ons volledige aanbod of één vaste prijs voor een deel van het aanbod. Alles kan op basis van jouw noden. In een <a href="#contact">adviesgesprek</a> bekijken we hoe ver je kan gaan.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Hoeveel tijd kost mij dit?</summary>
+      <div class="faq-antwoord"><ul><li>Eén onboardingsmeeting van 1 uur</li><li>Eén opnamedag per maand van 6 tot 8 uur</li><li>Eén feedbacksessie van 30 minuten</li><li>Eén opleversessie van 30 minuten</li></ul><p>We proberen ervoor te zorgen dat je meer tijd in jouw bedrijf kan steken, maar wel de controle over de content kan behouden.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Moet ik het volledige pakket nemen of kan ik dit ook in delen nemen?</summary>
+      <div class="faq-antwoord"><p>Het is mogelijk om afzonderlijk een aanbod samen te stellen. In een <a href="#contact">gesprek</a> bekijken we of dit opportuun is.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Moet ik zelf ideeën aanbrengen?</summary>
+      <div class="faq-antwoord"><p>Dat mag, maar is geen must. We hebben graag dat je de controle kan behouden over de content.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Zal ik hier snel veel klanten mee winnen?</summary>
+      <div class="faq-antwoord"><p>Soms kan het snel gaan, soms niet. Enkel organisch posten kan een lang proces zijn. Daarom proberen we dit te versterken met leadgeneratie, inbegrepen in ons pakket.</p><p>We proberen maand na maand verder te bouwen op wat werkte. Zo zorgen we er ook voor dat jij een partner krijgt die jouw bedrijf op termijn kent.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Zijn er nog extra kosten?</summary>
+      <div class="faq-antwoord"><p>We raden een advertentiebudget van minstens 20 euro per dag aan om te starten.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Moet ik zelf voor de camera staan?</summary>
+      <div class="faq-antwoord"><p>People buy people. We raden dit sterk aan. In bepaalde gevallen is dit niet nodig. Ontdek het via <a href="https://wa.me/32492528448?text=Hallo%20Tibo%2C%20moet%20ik%20zelf%20voor%20de%20camera%20staan%3F" target="_blank" rel="noopener">WhatsApp</a> of in een <a href="#contact">adviesgesprek</a>.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Kan ik dit ook een maand proberen?</summary>
+      <div class="faq-antwoord"><p>Neen, dit is een proces en vraagt een inzet van enige tijd. We willen jullie bedrijf graag leren kennen en inzetten op wat werkte de maand ervoor. Dit kan niet wanneer we maar één keer video's en foto's voor jullie maken.</p><p>Daarom vragen we een minimale inzet van 3 maanden. Daarna bekijken we maand per maand hoe jullie liefst verdergaan.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Ik weet helemaal niet hoe ik advertenties moet runnen.</summary>
+      <div class="faq-antwoord"><p>We bieden professionele ondersteuning bij het opzetten, opvolgen en lezen van jouw Meta en Google Ads. Je hebt dus altijd iemand die je in nood kan bellen wanneer je met vragen zit over jouw content.</p></div>
+    </details>
+    </div>
+    <form class="faq-vraag" id="faqVraag" action="https://wa.me/32492528448" method="get" target="_blank">
+      <label for="faqTekst">Stel je vraag rechtstreeks aan Tibo en krijg binnen de 5 uur antwoord.</label>
+      <textarea id="faqTekst" name="text" required maxlength="1000" placeholder="Typ hier je vraag"></textarea>
+      <button type="submit">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        Verstuur via WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+// Opent WhatsApp met de vraag al ingevuld; de bezoeker hoeft daar enkel nog op verzenden te tikken.
+(() => {
+  const form = document.getElementById('faqVraag'), veld = document.getElementById('faqTekst');
+  if (!form) return;
+  veld.addEventListener('input', () => veld.setCustomValidity(''));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const vraag = veld.value.trim();
+    if (!vraag) { veld.setCustomValidity('Typ eerst je vraag.'); veld.reportValidity(); return; }
+    window.open(form.action + '?text=' + encodeURIComponent('Hallo Tibo, ik heb een vraag via de website: ' + vraag), '_blank', 'noopener');
   });
 })();
 </script>
