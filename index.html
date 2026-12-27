@@ -482,16 +482,36 @@
 
   .hero-title {
     font-family: var(--font-display);
-    font-size: clamp(64px, 9vw, 128px);
+    font-size: clamp(40px, 7.2vw, 104px);
     line-height: 0.92;
     letter-spacing: 1px;
     max-width: 960px;
-    margin: 0 auto 32px;
+    margin: 0 auto 20px;
   }
   .hero-title em {
     font-style: normal;
     color: var(--orange);
     display: block;
+  }
+
+  /* houdt de badge en titel vrij van het logo op lage of smalle schermen */
+  @media (min-width: 769px) {
+    .hero-content { padding-top: 148px; padding-bottom: 60px; }
+  }
+  @media (min-width: 769px) and (max-height: 820px) {
+    .hero-title { font-size: clamp(40px, 6vw, 80px); }
+    .hero-content .hero-sub { margin-bottom: 28px; }
+    .hero-content .hero-tags { margin-top: 28px; }
+  }
+  .hero-kicker {
+    font-family: var(--font-condensed);
+    font-size: clamp(20px, 2.2vw, 30px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin: 0 auto 24px;
   }
 
   .hero-sub {
@@ -1586,6 +1606,7 @@
     /* HERO */
     .hero { min-height: 100svh; padding: 104px 0 64px; }
     .hero-content { padding: 0 24px; }
+    .hero-title { font-size: min(10.2vw, 64px); }
     .hero-actions { flex-direction: column; align-items: center; gap: 16px; }
     .hero-sub { font-size: 14px; max-width: 100%; }
     .hero-tags { flex-direction: column; gap: 12px; padding: 14px 20px; border-radius: 22px; }
@@ -1703,7 +1724,6 @@
   @media (max-width: 400px) {
     .nav-logo-img { height: 40px; }
     .hero { padding: 92px 0 56px; }
-    .hero-title { font-size: 42px; }
     .hero-sub { font-size: 13.5px; }
     .hero-tags { gap: 10px; padding: 12px 16px; }
     .hero-tag { font-size: 11.5px; letter-spacing: 1.5px; }
@@ -1991,9 +2011,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="hero-content">
     <div class="hero-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.6" y="1.6" width="16.8" height="16.8" rx="5.6"/><path d="M8.2 7.1l4.4 2.9-4.4 2.9z" stroke-linecap="round"/></svg><span>Videomarketing Agency · België</span></div>
     <h1 class="hero-title">
-        60 posts<br>
-        <em>in 60 dagen.</em>
+        Een automatische<br>
+        contentmachine voor<br>
+        <em>een volledig kwartaal.</em>
       </h1>
+      <p class="hero-kicker">60 posts in 60 dagen</p>
       <p class="hero-sub">
         Wij nemen videocreatie, videomarketing en opvolging volledig uit handen en bouwen er een meetbaar commercieel groeisysteem omheen, zodat jij meer en betere opportuniteiten binnenkrijgt.
       </p>
