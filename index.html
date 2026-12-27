@@ -477,7 +477,7 @@
   }
   /* 3D-letters die over de onderkant van de titel vallen */
   .hero-kicker {
-    position: relative; z-index: 2; width: fit-content; margin: -.74em auto 30px;
+    position: relative; z-index: 2; width: fit-content; margin: 0 auto 30px;
     font: 400 clamp(30px, max(5vw, min(11.2vw, 46px)), 80px)/1 var(--font-display);
     letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: #FFF8EF;
     text-shadow:
@@ -488,16 +488,40 @@
     transform: perspective(700px) rotateX(12deg);
     opacity: .75;
   }
-  @media (max-width: 1000px) { .hero-kicker { margin-top: -.68em; } }
 
   /* Opening: eerst het geanimeerde logo, dan faden de teksten in, dan schuift "60 posts" erbij.
      html.opening staat enkel aan terwijl de opening loopt; zonder script staat alles er gewoon. */
   .hero-text { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
-  .hero-logo-anim {
-    position: absolute; left: 50%; top: 40%; width: min(96vw, 1240px, 138vh); max-width: none; height: auto;
+  .hl {
+    display: none; position: absolute; left: 50%; top: 42%; width: min(86vw, 680px); aspect-ratio: 1142.4 / 356;
     transform: translate(-50%, -50%); pointer-events: none; transition: opacity .4s ease, transform .4s ease;
   }
-  .hero-logo-anim.weg { opacity: 0; transform: translate(-50%, -50%) scale(.96); }
+  .opening .hl { display: block; }
+  .hl.weg { opacity: 0; transform: translate(-50%, -50%) scale(.96); }
+  .hl svg { position: absolute; display: block; height: auto; overflow: visible; fill: #F2F1E6; }
+  /* Enkel transform en opacity bewegen: dat doet de grafische kaart, ook terwijl de pagina nog laadt.
+     De C staat op dubbele grootte in de pagina, zodat ze groot in beeld ook scherp is. */
+  .hl-pauze { animation: hl-pauze .56s ease-in-out both; }
+  .hl-c { position: absolute; left: 0; top: 0; aspect-ratio: 150.19 / 259.26; transform-origin: 0 0; animation: hl-c .75s cubic-bezier(.3,.9,.2,1) .92s both; }
+  .hl .hl-c svg { inset: 0; width: 100%; animation: hl-c-in .42s cubic-bezier(.25,1.3,.4,1) .5s both; }
+  .hl-letter { animation: hl-letter .75s cubic-bezier(.3,.9,.2,1) .92s both; }
+  .hl .hl-pil { fill: #D03E00; }
+  .hl-pil-r { animation: hl-plop .16s ease-out 1.3s both; }
+  .hl-pil-m { transform-origin: 100% 50%; animation: hl-pil-m .5s cubic-bezier(.4,0,.1,1) 1.4s both; }
+  .hl-pil-l { animation: hl-pil-l .5s cubic-bezier(.4,0,.1,1) 1.4s both; }
+  .hl-tekst { animation: hl-tekst .4s ease-out 1.65s both; }
+  .hl-stip { animation: hl-plop .3s cubic-bezier(.3,1.6,.5,1) 1.85s both; }
+  @keyframes hl-pauze {
+    0% { opacity: 0; transform: scale(.86); } 26% { opacity: 1; transform: scale(1); } 58% { opacity: 1; transform: scale(.99, 1.03); }
+    90% { opacity: 1; transform: scale(1.13, .8); } 100% { opacity: 0; transform: scale(1.16, .76); }
+  }
+  @keyframes hl-c-in { 0% { opacity: 0; transform: scale(1.16, .72); } 14% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  @keyframes hl-c { from { transform: translate(140.1%, -25%) scale(1); } to { transform: translate(0, 0) scale(.5); } }
+  @keyframes hl-letter { 0% { opacity: 0; transform: translateX(var(--van)) scale(1.45); } 8% { opacity: 0; } 32% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  @keyframes hl-plop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes hl-pil-m { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes hl-pil-l { 0% { opacity: 0; transform: translateX(757%); } 1% { opacity: 1; } 100% { opacity: 1; transform: translateX(0); } }
+  @keyframes hl-tekst { from { opacity: 0; transform: translateX(5%); } to { opacity: 1; transform: none; } }
   .opening .hero-badge, .opening .hero-title, .opening .hero-sub, .opening .hero-kicker { opacity: 0; }
   .opening.toon-tekst .hero-badge, .opening.toon-tekst .hero-title { animation: hero-fade .9s ease both; }
   .opening.toon-tekst .hero-sub { animation: hero-fade .9s ease .2s both; }
@@ -1871,7 +1895,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   })();
 
   let rot = 0, inView = true, rafId = null;
-  const SPEED = 360 / (80 * 60);       // 80 seconden per omwenteling
+  const SPEED = 360 / 80000;           // graden per ms: 80 seconden per omwenteling
+  let vorige = 0;
   const few = () => window.matchMedia('(max-width: 900px)').matches;
 
   function paint() {
@@ -1902,23 +1927,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function sync() {
     const limit = few() ? 62 : 122;
+    // tijdens de logo-opening blijven de posters staan: spelende video's in deze
+    // 3D-ring halveren de beeldsnelheid. Daarna starten ze één voor één.
+    const opening = document.documentElement.classList.contains('opening');
+    let gestart = false;
     videos.forEach((v, i) => {
       const a = norm(i * STEP + rot);
-      const want = inView && a < limit;
+      const want = inView && !opening && a < limit;
       if (want) {
-        if (v.preload === 'none') v.preload = 'auto';
-        if (v.paused) { v.muted = true; v.play().catch(() => {}); }
+        if (v.paused && !gestart) {
+          gestart = true;
+          if (v.preload === 'none') v.preload = 'auto';
+          v.muted = true; v.play().catch(() => {});
+        }
       } else if (!v.paused) v.pause();
     });
   }
 
-  function tick() { rot -= SPEED; paint(); rafId = requestAnimationFrame(tick); }
+  function tick(t) {
+    // op tijd in plaats van per beeldje, zodat een gemist beeldje niet als hapering opvalt
+    rot -= SPEED * (vorige ? Math.min(t - vorige, 50) : 0);
+    vorige = t;
+    paint(); rafId = requestAnimationFrame(tick);
+  }
   paint();
 
   new IntersectionObserver(e => {
     inView = e[0].isIntersecting;
     if (inView) { if (rafId === null) rafId = requestAnimationFrame(tick); }
-    else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; vorige = 0; }
     sync();
   }, { threshold: 0 }).observe(ring.parentElement);
 
@@ -1928,8 +1965,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
   ['touchstart','click','scroll'].forEach(evt =>
     document.addEventListener(evt, function u() {
-      sync(); document.removeEventListener(evt, u);
-    }, { once: true, passive: true }));
+      sync();
+      if (!document.documentElement.classList.contains('opening')) document.removeEventListener(evt, u);
+    }, { passive: true }));
 })();
 </script>
   </div>
@@ -1946,32 +1984,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="hero-sub">
         Wij nemen videocreatie, videomarketing en opvolging volledig uit handen en bouwen er een meetbaar commercieel groeisysteem omheen, zodat jij meer en betere opportuniteiten binnenkrijgt.
       </p>
+      <div class="hl" aria-hidden="true">
+        <svg class="hl-letter" viewBox="158.3 -1 156.1 261" style="left:13.857%;top:-0.281%;width:13.664%;--van:214%"><path d="M239.64,0c50.1-.37,74.43,28.1,73.7,85.05l-.36,92.45c-.36,53.25-25.06,80.24-73.34,81.35-53.01,1.48-79.88-25.88-80.24-81.35l.36-92.81C160.85,28.11,187.35-.36,239.64,0h0ZM236.37,62.86c-5.4,0-7.56,4.07-7.56,11.84v109.82c0,7.77,2.16,11.84,7.56,11.46,4.87,0,7.56-3.7,7.56-11.09v-111.31c0-7.39-2.69-10.72-7.56-10.72Z"/></svg>
+        <svg class="hl-letter" viewBox="321.4 -1 167.6 261" style="left:28.134%;top:-0.281%;width:14.671%;--van:99%"><path d="M487.96,3.68v251.48h-83.95l-19.56-109.08-4.99-45.86h-5.04l11.95,154.93h-63.88V3.68h83.95l19.56,109.08,4.99,45.86h5.04L424.08,3.68h63.89Z"/></svg>
+        <svg class="hl-letter" viewBox="497 -1 146.3 261" style="left:43.505%;top:-0.281%;width:12.806%;--van:1%"><path d="M642.22,3.7v67.99h-34.13v183.45h-75.88V71.7h-34.13V3.7h144.15Z"/></svg>
+        <svg class="hl-letter" viewBox="648.3 -1 156.2 261" style="left:56.749%;top:-0.281%;width:13.673%;--van:-99%"><path d="M729.67,0c50.1-.37,74.43,28.1,73.7,85.05l-.36,92.45c-.36,53.25-25.06,80.24-73.34,81.35-53.02,1.48-79.88-25.88-80.24-81.35l.36-92.81C650.88,28.11,677.38-.36,729.67,0h0ZM726.4,62.86c-5.4,0-7.56,4.07-7.56,11.84v109.82c0,7.77,2.16,11.84,7.56,11.46,4.86,0,7.56-3.7,7.56-11.09v-111.31c0-7.39-2.7-10.72-7.56-10.72Z"/></svg>
+        <svg class="hl-letter" viewBox="811.6 -1 155.8 261" style="left:71.043%;top:-0.281%;width:13.638%;--van:-204%"><path d="M966.31,3.7l-.23,173.79c-.36,53.25-25.06,80.24-73.34,81.35-53.01,1.48-79.88-25.88-80.24-81.35l.22-173.79h69.18v180.82c0,7.76,2.16,11.83,7.56,11.46,4.87,0,7.56-3.7,7.56-11.09V3.7h69.28Z"/></svg>
+        <svg class="hl-letter" viewBox="977.2 -1 166.3 261" style="left:85.539%;top:-0.281%;width:14.557%;--van:-294%"><path d="M1142.4,255.15h-73.06l-15.13-118.52h-5.04l5.04,118.52h-75.88V3.67h111.94c39.67,0,47.09,44.1,47.09,64.86,0,27.52-9.23,48.73-31.01,55.15h17.5l18.56,131.46ZM1066.11,79.42c0-5.54-2.52-12.89-10.39-12.89h-4.74v38.87h4.59c8.17,0,10.54-8.16,10.54-13.3v-12.69Z"/></svg>
+        <div class="hl-c" style="width:26.296%"><svg viewBox="0 0 150.19 259.26"><path d="M150.19,143.4v71.52l-34.33,23.25c-18.6,12.87-28.61,21.1-53.28,21.1-38.26,0-62.58-21.46-62.58-59.72V57.93C0,21.1,24.67,0,62.58,0c24.32,0,34.33,7.87,53.28,20.74l34.33,23.6v71.16l-80.82-60.79h-2.15v148.05h2.15l80.82-59.36Z"/></svg></div>
+        <svg class="hl-pauze" viewBox="0 0 322 463" style="left:35.889%;top:-28.650%;width:28.186%"><path fill-rule="evenodd" d="M86 0H236A86 86 0 0 1 322 86V377A86 86 0 0 1 236 463H86A86 86 0 0 1 0 377V86A86 86 0 0 1 86 0ZM80 121V342H151V121ZM171 121V342H242V121Z"/></svg>
+        <svg class="hl-pil hl-pil-r" viewBox="0 0 71.4 71.4" style="left:93.750%;top:79.945%;width:6.250%"><circle cx="35.7" cy="35.7" r="35.7"/></svg>
+        <svg class="hl-pil hl-pil-m" viewBox="0 0 540.5 71.4" style="left:49.562%;top:79.945%;width:47.313%"><path d="M0 0H540.5V71.4H0Z"/></svg>
+        <svg class="hl-pil hl-pil-l" viewBox="0 0 71.4 71.4" style="left:46.437%;top:79.945%;width:6.250%"><circle cx="35.7" cy="35.7" r="35.7"/></svg>
+        <svg class="hl-tekst" viewBox="0 0 500 71.4" style="left:54.184%;top:79.945%;width:43.768%"><path d="M9.3 50 0.9 13.6H5.7L13 46.5H13.5L20.8 13.6H25.6L17.3 50ZM29.8 50V24.4H34.2V50ZM32 20.9Q30.7 20.9 29.9 19.9Q29 18.9 29 17.2Q29 15.6 29.9 14.6Q30.7 13.6 32 13.6Q33.3 13.6 34.2 14.6Q35.1 15.6 35.1 17.2Q35.1 18.9 34.2 19.9Q33.3 20.9 32 20.9ZM49.5 50.7Q46.9 50.7 44.7 49.2Q42.4 47.6 41.1 44.7Q39.7 41.7 39.7 37.6V36.8Q39.7 32.7 41.1 29.7Q42.4 26.8 44.6 25.2Q46.8 23.6 49.5 23.6Q51.6 23.6 53 24.3Q54.3 24.9 55.2 25.8Q56.1 26.8 56.6 27.8H57.3V13.6H61.7V50H57.4V46.4H56.7Q55.9 48 54.2 49.4Q52.6 50.7 49.5 50.7ZM50.7 46Q53.6 46 55.5 43.8Q57.3 41.6 57.3 37.4V36.9Q57.3 32.8 55.5 30.6Q53.7 28.4 50.7 28.4Q47.9 28.4 46.1 30.6Q44.2 32.8 44.2 36.9V37.4Q44.2 41.6 46.1 43.8Q47.9 46 50.7 46ZM77.9 50.7Q74.7 50.7 72.3 49.1Q69.9 47.5 68.6 44.5Q67.2 41.5 67.2 37.5V36.9Q67.2 32.9 68.5 29.9Q69.9 26.9 72.2 25.3Q74.6 23.6 77.8 23.6Q80.8 23.6 83.1 25.3Q85.4 26.9 86.7 29.8Q88 32.7 88 36.6V38.7H71.7Q71.8 42 73.6 44Q75.4 46 78 46Q80.5 46 81.8 44.7Q83 43.3 83.7 41.6L87.4 43.9Q86.8 45.3 85.6 46.9Q84.5 48.5 82.6 49.6Q80.8 50.7 77.9 50.7ZM71.8 34.6H83.5Q83.3 31.6 81.7 30Q80.2 28.4 77.7 28.4Q75.2 28.4 73.7 30Q72.1 31.6 71.8 34.6ZM103.2 50.7Q100 50.7 97.5 49.1Q95.1 47.6 93.7 44.6Q92.2 41.6 92.2 37.6V36.8Q92.2 32.7 93.7 29.8Q95.1 26.9 97.5 25.2Q100 23.6 103.2 23.6Q106.3 23.6 108.8 25.2Q111.3 26.9 112.7 29.8Q114.1 32.7 114.1 36.8V37.6Q114.1 41.6 112.7 44.6Q111.3 47.6 108.8 49.1Q106.3 50.7 103.2 50.7ZM103.2 45.9Q106.1 45.9 107.9 43.7Q109.7 41.4 109.7 37.4V36.9Q109.7 32.9 107.9 30.7Q106.1 28.4 103.2 28.4Q100.3 28.4 98.5 30.7Q96.7 32.9 96.7 36.9V37.4Q96.7 41.4 98.5 43.7Q100.3 45.9 103.2 45.9ZM119.6 50V24.4H124V27.4H124.6Q125.2 26 126.6 25Q127.9 23.9 130.2 23.9Q132.5 23.9 134 25.1Q135.4 26.3 136.1 28.1H136.8Q137.5 26.3 138.9 25.1Q140.3 23.9 142.9 23.9Q145 23.9 146.5 25Q148.1 26 149.1 28Q150 30 150 32.9V50H145.6V33.4Q145.6 31 144.6 29.7Q143.5 28.5 141.6 28.5Q139.5 28.5 138.3 30.1Q137 31.7 137 34.7V50H132.6V33.4Q132.6 31 131.6 29.7Q130.5 28.5 128.6 28.5Q126.5 28.5 125.3 30.1Q124 31.7 124 34.7V50ZM162.9 50.7Q160.6 50.7 158.9 49.8Q157.1 48.9 156 47Q155 45.2 155 42.6Q155 40 156 38.2Q157.1 36.5 158.9 35.6Q160.7 34.7 163 34.7H169.5V33Q169.5 30.8 168.4 29.5Q167.2 28.1 164.9 28.1Q162.7 28.1 161.5 29.4Q160.3 30.7 159.9 32.8L155.8 31.2Q156.3 29.1 157.4 27.4Q158.5 25.7 160.4 24.7Q162.3 23.6 165 23.6Q169.1 23.6 171.4 26.2Q173.8 28.7 173.8 33.4V44Q173.8 45.5 175 45.5H176.8V50H173.5Q172 50 171.1 49.1Q170.1 48.1 170.1 46.5V46.4H169.5Q169.1 47.1 168.4 48.2Q167.8 49.2 166.4 50Q165.1 50.7 162.9 50.7ZM163.6 46.3Q166.2 46.3 167.8 44.5Q169.5 42.6 169.5 39.4V38.9H163.3Q161.5 38.9 160.5 39.8Q159.4 40.7 159.4 42.5Q159.4 44.2 160.5 45.3Q161.6 46.3 163.6 46.3ZM181.1 50V24.4H185.4V27.4H186.1Q186.6 25.8 187.8 25Q188.9 24.3 190.6 24.3H193.1V29.1H190.4Q188.3 29.1 186.9 30.5Q185.5 32 185.5 34.9V50ZM197.7 50V13.6H202.1V34.3H202.8L211.1 24.4H217L206.3 36.8L217.3 50H211.5L202.8 39.3H202.1V50ZM231 50.7Q227.8 50.7 225.4 49.1Q223 47.5 221.6 44.5Q220.3 41.5 220.3 37.5V36.9Q220.3 32.9 221.6 29.9Q222.9 26.9 225.3 25.3Q227.7 23.6 230.8 23.6Q233.9 23.6 236.1 25.3Q238.4 26.9 239.7 29.8Q241 32.7 241 36.6V38.7H224.8Q224.9 42 226.6 44Q228.4 46 231.1 46Q233.6 46 234.8 44.7Q236.1 43.3 236.8 41.6L240.4 43.9Q239.8 45.3 238.7 46.9Q237.5 48.5 235.7 49.6Q233.9 50.7 231 50.7ZM224.8 34.6H236.5Q236.3 31.6 234.8 30Q233.3 28.4 230.8 28.4Q228.3 28.4 226.7 30Q225.2 31.6 224.8 34.6ZM254.3 50Q252.3 50 251.2 48.6Q250.1 47.2 250.1 44.9V28.9H244.2V24.4H250.1V15.9H254.5V24.4H260.8V28.9H254.5V43.9Q254.5 45.5 255.7 45.5H260.1V50ZM266 50V24.4H270.4V50ZM268.2 20.9Q266.9 20.9 266 19.9Q265.1 18.9 265.1 17.2Q265.1 15.6 266 14.6Q266.9 13.6 268.2 13.6Q269.5 13.6 270.4 14.6Q271.2 15.6 271.2 17.2Q271.2 18.9 270.4 19.9Q269.5 20.9 268.2 20.9ZM276.9 50V24.4H281.3V28.2H281.9Q282.5 26.7 284.1 25.3Q285.6 23.9 288.7 23.9Q291.1 23.9 292.9 25.2Q294.8 26.5 295.9 28.9Q296.9 31.3 296.9 34.6V50H292.5V35Q292.5 31.7 291.2 30.1Q289.8 28.5 287.4 28.5Q284.6 28.5 283 30.7Q281.3 32.9 281.3 37.1V50ZM302.3 37.3V36.5Q302.3 32.5 303.6 29.6Q305 26.8 307.2 25.2Q309.4 23.6 312.1 23.6Q315.2 23.6 316.8 25Q318.5 26.4 319.2 28.1H319.9V24.4H324.2V55.3Q324.2 57.6 323.1 59Q321.9 60.4 320 60.4H305.7V55.7H318.6Q319.8 55.7 319.8 54.2V46H319.2Q318.7 46.9 317.8 47.9Q317 48.9 315.6 49.5Q314.2 50.2 312.1 50.2Q309.4 50.2 307.2 48.6Q304.9 47.1 303.6 44.2Q302.3 41.3 302.3 37.3ZM313.3 45.5Q316.2 45.5 318 43.3Q319.9 41.1 319.9 37.2V36.7Q319.9 32.7 318 30.5Q316.2 28.4 313.3 28.4Q310.5 28.4 308.6 30.5Q306.7 32.7 306.7 36.7V37.2Q306.7 41.1 308.6 43.3Q310.5 45.5 313.3 45.5ZM339.3 50 347.9 13.6H356L364.5 50H359.8L357.8 41.4H346.1L344.1 50ZM347.2 36.2H356.7L352.3 17.1H351.6ZM367.7 37.3V36.5Q367.7 32.5 369.1 29.6Q370.4 26.8 372.6 25.2Q374.9 23.6 377.5 23.6Q380.6 23.6 382.3 25Q383.9 26.4 384.7 28.1H385.4V24.4H389.7V55.3Q389.7 57.6 388.5 59Q387.4 60.4 385.4 60.4H371.2V55.7H384Q385.3 55.7 385.3 54.2V46H384.6Q384.1 46.9 383.3 47.9Q382.4 48.9 381 49.5Q379.6 50.2 377.5 50.2Q374.9 50.2 372.6 48.6Q370.4 47.1 369 44.2Q367.7 41.3 367.7 37.3ZM378.7 45.5Q381.6 45.5 383.5 43.3Q385.3 41.1 385.3 37.2V36.7Q385.3 32.7 383.5 30.5Q381.6 28.4 378.7 28.4Q375.9 28.4 374 30.5Q372.2 32.7 372.2 36.7V37.2Q372.2 41.1 374 43.3Q375.9 45.5 378.7 45.5ZM405.9 50.7Q402.6 50.7 400.2 49.1Q397.8 47.5 396.5 44.5Q395.1 41.5 395.1 37.5V36.9Q395.1 32.9 396.5 29.9Q397.8 26.9 400.2 25.3Q402.6 23.6 405.7 23.6Q408.7 23.6 411 25.3Q413.3 26.9 414.6 29.8Q415.9 32.7 415.9 36.6V38.7H399.6Q399.7 42 401.5 44Q403.3 46 405.9 46Q408.4 46 409.7 44.7Q411 43.3 411.6 41.6L415.3 43.9Q414.7 45.3 413.6 46.9Q412.4 48.5 410.6 49.6Q408.7 50.7 405.9 50.7ZM399.7 34.6H411.4Q411.2 31.6 409.7 30Q408.1 28.4 405.6 28.4Q403.2 28.4 401.6 30Q400 31.6 399.7 34.6ZM421.2 50V24.4H425.5V28.2H426.2Q426.8 26.7 428.4 25.3Q429.9 23.9 432.9 23.9Q435.4 23.9 437.2 25.2Q439.1 26.5 440.2 28.9Q441.2 31.3 441.2 34.6V50H436.8V35Q436.8 31.7 435.4 30.1Q434.1 28.5 431.7 28.5Q428.9 28.5 427.3 30.7Q425.6 32.9 425.6 37.1V50ZM457.4 50.7Q454.3 50.7 451.9 49.2Q449.4 47.6 448 44.6Q446.5 41.7 446.5 37.5V36.8Q446.5 32.7 448 29.7Q449.4 26.8 451.9 25.2Q454.3 23.6 457.4 23.6Q460.4 23.6 462.6 25Q464.7 26.3 466 28.6Q467.3 30.8 467.7 33.5L463.4 34.6Q463.2 32.9 462.5 31.5Q461.8 30.1 460.6 29.3Q459.4 28.4 457.5 28.4Q455.6 28.4 454.1 29.4Q452.7 30.4 451.8 32.3Q451 34.2 451 36.9V37.4Q451 40.1 451.8 42Q452.7 44 454.1 45Q455.6 45.9 457.5 45.9Q460.3 45.9 461.7 44.2Q463.2 42.5 463.6 39.8L467.8 41Q467.3 43.6 466 45.8Q464.7 48.1 462.6 49.4Q460.4 50.7 457.4 50.7ZM475.4 60.4V55.7H487.2Q488.4 55.7 488.4 54.2V46.3H487.7Q487.3 47.3 486.5 48.3Q485.7 49.2 484.4 49.8Q483.1 50.5 481 50.5Q478.6 50.5 476.8 49.2Q474.9 47.9 473.8 45.5Q472.7 43.1 472.7 39.8V24.4H477.1V39.4Q477.1 42.7 478.5 44.3Q479.9 45.9 482.3 45.9Q485 45.9 486.7 43.7Q488.3 41.5 488.3 37.4V24.4H492.7V55.3Q492.7 57.6 491.6 59Q490.5 60.4 488.5 60.4Z"/></svg>
+        <svg class="hl-stip" viewBox="0 0 41.64 41.64" style="left:48.494%;top:84.124%;width:3.645%"><circle cx="20.82" cy="20.82" r="20.82"/></svg>
+      </div>
     </div>
     <script>
     (() => {
-      const html = document.documentElement;
-      if (!html.classList.contains('opening')) return;
-      const LOGO = 2200;                     // logo-animatie (1,8 s) en even laten staan
-      const vak = document.getElementById('heroText'), logo = new Image();
-      let bezig = false;
+      const html = document.documentElement, logo = document.querySelector('.hl');
+      if (!html.classList.contains('opening')) { logo.remove(); return; }
+      let klaar = false;
       const tekst = () => {
-        if (html.classList.contains('toon-tekst')) return;
+        if (klaar) return;
+        klaar = true;
         logo.classList.add('weg');
         html.classList.add('toon-tekst');
         setTimeout(() => { html.classList.remove('opening', 'toon-tekst'); logo.remove(); }, 1900);
       };
-      const wacht = setTimeout(tekst, 2200);  // traag internet: niet op het logo blijven wachten
-      logo.className = 'hero-logo-anim'; logo.alt = '';
-      logo.onload = () => {
-        if (bezig || html.classList.contains('toon-tekst')) return;
-        bezig = true; clearTimeout(wacht);
-        vak.append(logo);
-        setTimeout(tekst, LOGO);
-      };
-      logo.onerror = tekst;
-      logo.fetchPriority = 'high';
-      logo.src = 'project-assets/images/contour-logo-animatie' + (innerWidth > 768 ? '-groot' : '') + '.webp';
-      // wie meteen naar beneden scrolt, krijgt de tekst direct
+      // het witte stipje is de laatste beweging van het logo; daarna blijft het nog even staan
+      logo.addEventListener('animationend', e => { if (e.animationName === 'hl-plop' && e.target.classList.contains('hl-stip')) setTimeout(tekst, 400); });
+      setTimeout(tekst, 4500);   // vangnet
       addEventListener('scroll', () => { if (scrollY > 80) tekst(); }, { passive: true });
     })();
     </script>
