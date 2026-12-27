@@ -1718,8 +1718,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav>
   <a href="#" class="nav-logo"><img src="project-assets/images/Contour_Logo_Wit.webp" alt="Contour. Videomarketing Agency" class="nav-logo-img" width="700" height="219" decoding="async" fetchpriority="high"></a>
   <ul class="nav-links">
-    <li><a href="#diensten">Diensten</a></li>
-    <li><a href="#werk">Werk</a></li>
+    <li><a href="#wat-we-maken">Diensten</a></li>
+    <li><a href="#diensten">Klanten</a></li>
     <li><a href="#contact" class="nav-cta">Plan een call</a></li>
   </ul>
 </nav>
@@ -2165,7 +2165,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .dk-title, .dk-sub { text-wrap: balance; }
 .dk-title span { color: var(--orange, #D03E00); }
 .dk-sub { max-width: 560px; margin: 28px auto 0 !important; font-size: 17px; line-height: 27px; }
-.dk-sub-lg { margin-top: 16px !important; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.35; font-weight: 500; }
+.dk-knop { margin-top: 32px; }
 
 .dk-row {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;
@@ -2271,7 +2271,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="dk-label">Meer leads <span class="dk-toggle" aria-hidden="true"></span></p>
     <h2 class="dk-title" id="dk-kop">Je klanten zien je concurrenten elke dag.<br><span>Maar jij bent onzichtbaar.</span></h2>
     <p class="dk-sub">5 soorten content, een volledige contentkalender en een leadgeneratiesysteem dat jou meer klanten oplevert. Wie heeft er gekeken en hoelang?</p>
-    <p class="dk-sub dk-sub-lg">Ontdek hieronder de excuses die elke ondernemer gebruikt om content maken uit te stellen.</p>
+    <a href="#excuses" class="btn-primary dk-knop">Ontdek waarom ondernemers content uitstellen</a>
   </div>
 
   <div class="dk-row">
@@ -2428,7 +2428,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- KRASKAARTEN -->
 <style>
-.kr { position: relative; padding: 40px 0 130px; color: var(--white); font-family: var(--font-body); }
+.kr { position: relative; padding: 40px 0 130px; scroll-margin-top: 100px; color: var(--white); font-family: var(--font-body); }
 .kr-head, .kr-row { position: relative; z-index: 1; }
 .kr-head { text-align: center; padding: 0 24px; }
 .kr-title {
@@ -2449,15 +2449,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   font: 400 clamp(32px, 12.5cqw, 54px)/.95 var(--font-display); color: var(--orange-light);
   letter-spacing: .01em; text-transform: uppercase; text-align: center;
 }
-/* Filmcamera: de omtrek staat als achtergrond, de kraslaag (canvas) tekent dezelfde
-   camera ingekleurd erbovenop. Beide gebruiken een raster van 400 x 370. */
+/* Filmcamera: twee 3D-renders met exact dezelfde vorm. De donkere staat als achtergrond,
+   de kraslaag (canvas) toont de oranje erbovenop. Beide gebruiken een raster van 400 x 370. */
 .kr-zone {
   position: relative; aspect-ratio: 400 / 370;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 370'%3E%3Cg fill='%230c0704' stroke='%23D03E00' stroke-width='2.5' stroke-linejoin='round'%3E%3Ccircle cx='104' cy='72' r='64'/%3E%3Ccircle cx='232' cy='78' r='54'/%3E%3Ccircle cx='104' cy='36' r='11'/%3E%3Ccircle cx='138' cy='61' r='11'/%3E%3Ccircle cx='125' cy='101' r='11'/%3E%3Ccircle cx='83' cy='101' r='11'/%3E%3Ccircle cx='70' cy='61' r='11'/%3E%3Ccircle cx='232' cy='48' r='9'/%3E%3Ccircle cx='260' cy='69' r='9'/%3E%3Ccircle cx='250' cy='102' r='9'/%3E%3Ccircle cx='214' cy='102' r='9'/%3E%3Ccircle cx='204' cy='69' r='9'/%3E%3Cpath d='M330 205 392 168V312L330 275Z'/%3E%3Crect x='12' y='128' width='318' height='228' rx='16'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("project-assets/images/kraskaarten/camera-donker.webp") center / 100% 100% no-repeat;
   -webkit-user-select: none; user-select: none;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .25s ease-out;
+}
+/* gloed en schaduw op de grond */
+.kr-card { position: relative; }
+.kr-card::before {
+  content: ""; position: absolute; left: 2%; right: 14%; bottom: -5%; height: 18%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,99,33,.5), rgba(208,62,0,.16) 60%, transparent);
+  filter: blur(14px); pointer-events: none;
 }
 .kr-answer {
-  position: absolute; inset: 35.5% 18.5% 5% 4.5%;
+  position: absolute; inset: 39.5% 24% 8.5% 7%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .kr-text { margin-top: 3cqw; padding: 0 3cqw; text-align: center; font-size: clamp(14px, 4.7cqw, 20px); line-height: 1.4; font-weight: 500; text-wrap: balance; }
@@ -2466,7 +2475,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .kr-card.is-open .kr-foil { opacity: 0; pointer-events: none; }
 /* Alternatief voor toetsenbord: pas zichtbaar bij focus */
 .kr-show {
-  position: absolute; left: 43%; bottom: 8%; transform: translateX(-50%); z-index: 2;
+  position: absolute; left: 41.5%; bottom: 11%; transform: translateX(-50%); z-index: 2;
   padding: 9px 16px; border: 0; background: var(--black); color: var(--white); white-space: nowrap;
   font: 600 13px/1 var(--font-condensed); letter-spacing: .14em; text-transform: uppercase;
   opacity: 0; pointer-events: none;
@@ -2474,10 +2483,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .kr-show:focus-visible { opacity: 1; outline: 3px solid var(--white); }
 .kr-card.is-open .kr-show { display: none; }
 @media (max-width: 899px) {
-  .kr { padding: 24px 0 80px; }
+  .kr { padding: 24px 0 80px; scroll-margin-top: 60px; }
   .kr-row { grid-template-columns: minmax(0, 1fr); width: calc(100% - 48px); max-width: 440px; margin-top: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { .kr-foil { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .kr-foil { transition: none; } .kr-zone { transform: none; transition: none; } }
 </style>
 
 <section class="kr" id="excuses" aria-labelledby="kr-kop">
@@ -2515,12 +2524,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
 // Kraskaarten in de vorm van een filmcamera. De tekst staat gewoon in de pagina; het
-// script tekent er een ingekleurde camera overheen die je wegkrast. Zonder JavaScript is alles dus meteen leesbaar.
+// script legt er een oranje 3D-camera overheen die je wegkrast. Zonder JavaScript is alles dus meteen leesbaar.
 (() => {
   const OPEN_AT = 0.5;   // deel van de camerabody dat weggekrast moet zijn voor de rest vanzelf verdwijnt
   const BRUSH = 24;      // straal van het muntje in px
   const COLS = 22, ROWS = 15;
-  const BODY = { x: 12, y: 128, w: 318, h: 228 };   // body op het raster van 400 x 370
+  const BODY = { x: 27, y: 145, w: 278, h: 195 };   // zijpaneel op het raster van 400 x 370
+  const kantelt = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const camera = new Image();
+  camera.src = 'project-assets/images/kraskaarten/camera-oranje.webp';
 
   document.querySelectorAll('.kr-card').forEach((card, nr) => {
     const zone = card.querySelector('.kr-zone');
@@ -2548,54 +2560,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       ctx.clearRect(0, 0, w, h);
       ctx.save();
       ctx.scale(w / 400, h / 370);
-      const metal = (x0, y0, x1, y1) => {
-        const g = ctx.createLinearGradient(x0, y0, x1, y1);
-        g.addColorStop(0, '#B53400'); g.addColorStop(.35, '#FF6321');
-        g.addColorStop(.5, '#FF8A54'); g.addColorStop(.65, '#E84C0A'); g.addColorStop(1, '#A83000');
-        return g;
-      };
-      const disc = (x, y, r, fill) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); };
-      const line = 'rgba(8,4,2,.5)';
-      ctx.lineJoin = 'round'; ctx.strokeStyle = line; ctx.lineWidth = 3;
-
-      // filmspoelen
-      [[104, 72, 64, 36, 11], [232, 78, 54, 30, 9]].forEach(([x, y, r, d, hole]) => {
-        disc(x, y, r, metal(x - r, y - r, x + r, y + r)); ctx.stroke();
-        ctx.beginPath(); ctx.arc(x, y, r - 7, 0, 7); ctx.lineWidth = 1.5; ctx.stroke(); ctx.lineWidth = 3;
-        for (let i = 0; i < 5; i++) {
-          const a = -Math.PI / 2 + i * Math.PI * .4;
-          disc(x + Math.cos(a) * d, y + Math.sin(a) * d, hole, '#1b0d06');
-        }
-        disc(x, y, 8, '#1b0d06'); disc(x, y, 3, '#F0EDE8');
-      });
-      // lens
-      ctx.beginPath(); ctx.moveTo(326, 205); ctx.lineTo(392, 168); ctx.lineTo(392, 312); ctx.lineTo(326, 275); ctx.closePath();
-      ctx.fillStyle = metal(330, 168, 392, 312); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(378, 176); ctx.lineTo(392, 168); ctx.lineTo(392, 312); ctx.lineTo(378, 304); ctx.closePath();
-      ctx.fillStyle = '#1b0d06'; ctx.fill();
-      // body
-      const body = () => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(BODY.x, BODY.y, BODY.w, BODY.h, 16); else ctx.rect(BODY.x, BODY.y, BODY.w, BODY.h); };
-      body(); ctx.fillStyle = metal(12, 128, 330, 356); ctx.fill();
-      ctx.save(); body(); ctx.clip();
-      ctx.translate(171, 242); ctx.rotate(-.32);
-      ctx.font = "16px 'Bebas Neue', sans-serif"; ctx.fillStyle = 'rgba(8,4,2,.13)';
-      for (let y = -240; y < 240; y += 24) for (let x = -260 - (y / 24 % 2) * 36; x < 260; x += 74) ctx.fillText('CONTOUR', x, y);
-      ctx.restore();
-      body(); ctx.stroke();
-      // schroefjes en opnamelampje
-      [[30, 146], [30, 338], [312, 338]].forEach(([x, y]) => disc(x, y, 4, line));
-      disc(308, 150, 7, '#F0EDE8'); disc(308, 150, 4, '#D03E00');
-      ctx.font = "600 15px 'Barlow Condensed', sans-serif"; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#F0EDE8'; ctx.fillText('REC', 294, 151);
-      ctx.textAlign = 'center';
-      ctx.font = "54px 'Bebas Neue', sans-serif"; ctx.fillText('KRAB HIER', 171, 245);
-      ctx.restore();
-      // korrel, alleen op de camera zelf
-      ctx.globalCompositeOperation = 'source-atop';
-      for (let i = 0; i < w * h / 90; i++) {
-        ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.10)' : 'rgba(8,4,2,.10)';
-        ctx.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
+      if (camera.complete && camera.naturalWidth) {
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(camera, 0, 0, 400, 370);
+      } else {   // tot de render geladen is
+        ctx.fillStyle = '#D03E00'; ctx.fillRect(BODY.x, BODY.y, BODY.w, BODY.h);
+        ctx.font = "54px 'Bebas Neue', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#F0EDE8'; ctx.fillText('KRAB HIER', BODY.x + BODY.w / 2, BODY.y + BODY.h / 2);
       }
+      ctx.restore();
       ctx.globalCompositeOperation = 'destination-out';
       ctx.fillStyle = '#000';   // volledig dekkend, anders blijft er waas achter
     }
@@ -2606,14 +2579,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const a = Math.random() * 6.283, r = BRUSH * (.6 + Math.random() * .5);
         ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 2 + Math.random() * 5, 0, 7); ctx.fill();
       }
-      // enkel de body telt mee: daar staat de tekst onder
+      // enkel het zijpaneel telt mee: daar staat de tekst onder
       const bx = BODY.x / 400 * w, by = BODY.y / 370 * h, cw = BODY.w / 400 * w / COLS, ch = BODY.h / 370 * h / ROWS;
       for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++)
         if (Math.hypot(bx + (c + .5) * cw - x, by + (r + .5) * ch - y) < BRUSH) hit.add(r * COLS + c);
     }
     function open() { card.classList.add('is-open'); }
     function scratch(e) {
-      const b = foil.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+      const x = e.offsetX, y = e.offsetY;   // klopt ook als de camera gekanteld staat
       started = true;
       const from = last || { x, y }, n = Math.max(1, Math.ceil(Math.hypot(x - from.x, y - from.y) / 7));
       for (let i = 1; i <= n; i++) dab(from.x + (x - from.x) * i / n, from.y + (y - from.y) * i / n);
@@ -2626,8 +2599,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     show.addEventListener('click', open);
 
     paint();
-    if (document.fonts && document.fonts.load)
-      Promise.all([document.fonts.load("54px 'Bebas Neue'"), document.fonts.load("600 15px 'Barlow Condensed'")]).then(() => { if (!started) paint(); }).catch(() => {});
+    if (!camera.complete) camera.addEventListener('load', () => { if (!started) paint(); });
+    if (kantelt) {
+      card.addEventListener('pointermove', e => {
+        const b = card.getBoundingClientRect();
+        zone.style.setProperty('--ry', (((e.clientX - b.left) / b.width - .5) * 16).toFixed(2) + 'deg');
+        zone.style.setProperty('--rx', ((.5 - (e.clientY - b.top) / b.height) * 12).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', () => { zone.style.removeProperty('--rx'); zone.style.removeProperty('--ry'); });
+    }
     if ('ResizeObserver' in window) new ResizeObserver(() => {
       if (Math.abs(zone.clientWidth - w) < 1 && Math.abs(zone.clientHeight - h) < 1) return;
       hit.clear(); last = null; paint();
@@ -2636,25 +2616,105 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 
+<!-- INFOVIDEO -->
+<style>
+.iv { position: relative; padding: 110px 0 130px; border-top: 1px solid var(--border); color: var(--white); }
+.iv-head, .iv-frame, .iv-cta { position: relative; z-index: 1; }
+.iv-head { text-align: center; padding: 0 24px; }
+.iv-title {
+  max-width: 900px; margin: 0 auto;
+  font: 700 clamp(40px, 5vw, 64px)/.95 var(--font-display);
+  text-transform: uppercase; text-wrap: balance;
+}
+.iv-title span { color: var(--orange); }
+.iv-frame {
+  width: min(92%, 1120px); aspect-ratio: 16 / 9; margin: 56px auto 0; overflow: hidden;
+  background: var(--dark); border: 1px solid rgba(255,99,33,.28); border-radius: 18px;
+  box-shadow: 0 40px 120px -40px rgba(208,62,0,.55);
+}
+.iv-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.iv-play {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 12px; padding: 15px 26px; white-space: nowrap;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 100px; cursor: pointer;
+  background: rgba(8,4,2,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: var(--white); font: 600 14px/1 var(--font-condensed); letter-spacing: .16em; text-transform: uppercase;
+  transition: background .25s;
+}
+.iv-play:hover { background: var(--orange); }
+.iv-play:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 3px; }
+.iv-frame.has-sound .iv-play { display: none; }
+.iv-cta { text-align: center; margin-top: 48px; padding: 0 24px; }
+@media (max-width: 768px) {
+  .iv { padding: 72px 0 84px; }
+  .iv-frame { width: min(calc(100% - 48px), 420px); aspect-ratio: 9 / 16; margin-top: 40px; }
+  .iv-cta { margin-top: 36px; }
+}
+</style>
+
+<section class="iv" id="oplossing" aria-labelledby="iv-kop">
+  <div class="iv-head">
+    <h2 class="iv-title" id="iv-kop">Ontdek hoe Contour Agency <span>een oplossing biedt voor jouw probleem</span></h2>
+  </div>
+  <div class="iv-frame" id="ivFrame">
+    <video id="ivVideo" muted loop playsinline preload="none" aria-label="Infovideo van Contour Agency"></video>
+    <button class="iv-play" id="ivPlay" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+      Bekijk met geluid
+    </button>
+  </div>
+  <div class="iv-cta"><a href="#contact" class="btn-primary">Hoe kan mijn bedrijf dit ook doen?</a></div>
+</section>
+
+<script>
+// Infovideo: staand op gsm, liggend op grotere schermen. Laadt pas als de sectie nadert,
+// speelt stil zodra ze in beeld is, en begint met geluid opnieuw na een klik.
+(() => {
+  const v = document.getElementById('ivVideo'), frame = document.getElementById('ivFrame'), knop = document.getElementById('ivPlay');
+  if (!v) return;
+  const BASIS = 'project-assets/videos-web/info/contour-info-';
+  const smal = matchMedia('(max-width: 768px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let geladen = false, zelfGepauzeerd = false, inBeeld = false;
+  const kies = () => {
+    const naam = BASIS + (smal.matches ? 'staand' : 'liggend');
+    v.poster = naam + '.webp';
+    if (geladen) { v.src = naam + '.mp4'; if (inBeeld && !calm) v.play().catch(() => {}); }
+  };
+  const laad = () => { if (!geladen) { geladen = true; kies(); } };
+  kies();
+  smal.addEventListener('change', kies);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); laad(); } }, { rootMargin: '600px 0px' }).observe(frame);
+    new IntersectionObserver(e => {
+      inBeeld = e[e.length - 1].isIntersecting;
+      if (inBeeld) { laad(); if (!calm && !zelfGepauzeerd) v.play().catch(() => {}); }
+      else if (!v.paused) { v.pause(); zelfGepauzeerd = false; }
+    }, { threshold: 0.35 }).observe(frame);
+  } else laad();
+  v.addEventListener('pause', () => { if (inBeeld && v.controls) zelfGepauzeerd = true; });
+  v.addEventListener('play', () => { zelfGepauzeerd = false; });
+  knop.addEventListener('click', () => {
+    laad();
+    frame.classList.add('has-sound');
+    v.muted = false; v.loop = false; v.controls = true;
+    try { v.currentTime = 0; } catch (e) {}
+    v.play().catch(() => {});
+    v.focus({ preventScroll: true });
+  });
+})();
+</script>
+
 <!-- SERVICES SLIDER -->
 <section id="diensten" class="services-slider-section">
   <div class="services-slider-header reveal">
     <div>
-      <p class="section-tag">01. Diensten</p>
+      <p class="section-tag">Klanten aan het woord</p>
       <h2 class="section-title">Wat klanten zeggen over Contour Agency</h2>
     </div>
   </div>
 
   <div class="svc-layout">
-
-    <div class="svc-intro reveal">
-      <p class="svc-intro-lead svc-intro-caps">Ads die je meer leads opleveren.</p>
-      <p>Elke maand komen we een halve dag bij jou langs om écht converterende scripts te verfilmen tot aantrekkelijke, doelgerichte en vooral leuke video-ads. Deze verspreiden we over alle online platforms die jij maar kan bedenken.</p>
-      <p>Zo zorg je voor een grote instroom van extra leads, meer verkoopsgesprekken en échte herkenbaarheid van jouw product.</p>
-      <p>Of je nu een klein bedrijf runt of een grote firma. Je hoeft dus niet langer dagelijks met een camera rond te lopen, monteren, posten en dan hopen dat het ook nog eens aanslaat.</p>
-      <p class="svc-intro-lead">Nee, wij nemen dit volledig uit handen zodat jij met je bedrijf kan bezig zijn.</p>
-      <a href="#contact" class="btn-primary">Plan een introgesprek</a>
-    </div>
 
     <div class="phone-stage" id="phoneStage">
       <div class="phone-cue">
@@ -2702,7 +2762,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 }
 .services-slider-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   align-items: flex-end;
   padding: 0 48px 48px;
   border-bottom: 1px solid var(--border);
@@ -2710,7 +2771,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 }
 .svc-layout {
   display: grid;
-  grid-template-columns: minmax(300px, 0.8fr) 1.2fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 56px;
   align-items: center;
   max-width: 1600px;
@@ -3274,513 +3335,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 
-<!-- FORMULES -->
-<style>
-/* ===================================================================
-   UITWERKING — acht bouwstenen, komen van onder in beeld
-   =================================================================== */
-
-.uitwerking-section {
-  padding: 120px 0;
-  border-bottom: 1px solid var(--border);
-}
-.uitwerking-inner { max-width: 1400px; margin: 0 auto; padding: 0 48px; }
-
-.uitwerking-head {
-  text-align: center;
-  margin-bottom: 64px;
-}
-.uw-title { margin-top: 4px; }
-.uw-title em {
-  font-style: normal;
-  color: var(--orange);
-}
-
-.uw-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.uw-card {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 20px 24px;
-  border-radius: 16px;
-  min-height: 92px;
-  background:
-    linear-gradient(145deg, rgba(208,62,0,0.10) 0%, rgba(208,62,0,0.03) 42%, rgba(255,255,255,0.012) 100%),
-    var(--card);
-  border: 1px solid rgba(255,214,184,0.09);
-  /* opacity en transform horen bij het inkomen (.reveal), de rest bij hover.
-     Stond opacity hier niet bij, dan sloeg het vakje ineens om i.p.v. te vervagen. */
-  transition: opacity 0.7s ease, transform 0.7s ease,
-              border-color 0.3s ease, background 0.3s ease, translate 0.3s ease;
-}
-/* de hoverlift gebruikt translate, zodat hij de reveal-transform niet in de weg zit */
-.uw-card:hover {
-  border-color: rgba(208,62,0,0.4);
-  translate: 0 -3px;
-}
-
-.uw-icon {
-  flex: none;
-  width: 52px; height: 52px;
-  border-radius: 13px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--orange-light);
-  background: linear-gradient(150deg, rgba(208,62,0,0.3) 0%, rgba(208,62,0,0.10) 100%);
-  border: 1px solid rgba(208,62,0,0.35);
-}
-
-.uw-naam {
-  min-width: 0;
-  font-family: var(--font-condensed);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--white);
-  line-height: 1.15;
-}
-
-/* de vakjes komen een voor een van onder naar boven in beeld */
-.uw-grid .uw-card.reveal { transform: translateY(26px); }
-.uw-grid .uw-card.reveal.visible { transform: translateY(0); }
-.uw-grid .uw-card:nth-child(1)  { transition-delay: 0s,    0s,    0s }
-.uw-grid .uw-card:nth-child(2)  { transition-delay: 0.07s, 0.07s, 0s, 0s, 0s }
-.uw-grid .uw-card:nth-child(3)  { transition-delay: 0.14s, 0.14s, 0s, 0s, 0s }
-.uw-grid .uw-card:nth-child(4)  { transition-delay: 0.21s, 0.21s, 0s, 0s, 0s }
-.uw-grid .uw-card:nth-child(5)  { transition-delay: 0.28s, 0.28s, 0s, 0s, 0s }
-.uw-grid .uw-card:nth-child(6)  { transition-delay: 0.35s, 0.35s, 0s, 0s, 0s }
-.uw-grid .uw-card:nth-child(7)  { transition-delay: 0.42s, 0.42s, 0s, 0s, 0s }
-.uw-grid .uw-card:nth-child(8)  { transition-delay: 0.49s, 0.49s, 0s, 0s, 0s }
-
-.uw-cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 56px;
-}
-.uw-cta .btn-primary { text-align: center; }
-
-/* Onder deze breedte wordt een vakje te smal voor de langste naam
-   ("Onderzoek & strategie"), dus gaan we naar twee kolommen. */
-@media (max-width: 1360px) {
-  .uw-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 768px) {
-  .uitwerking-section { padding: 80px 0; }
-  .uitwerking-inner { padding: 0 24px; }
-  .uitwerking-head { margin-bottom: 40px; text-align: left; }
-  .uw-grid { grid-template-columns: 1fr; gap: 14px; }
-  .uw-card { padding: 16px 18px; gap: 15px; min-height: 78px; }
-  .uw-icon { width: 46px; height: 46px; border-radius: 12px; }
-  .uw-naam { font-size: 17px; letter-spacing: 0.6px; }
-  .uw-cta { margin-top: 36px; }
-  .uw-cta .btn-primary { font-size: 13px; letter-spacing: 1.6px; padding: 15px 22px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .uw-grid .uw-card { transition-delay: 0s !important; }
-  .uw-card:hover { translate: none; }
-}
-</style>
-
-<section id="formules" class="uitwerking-section">
-  <div class="uitwerking-inner">
-
-    <div class="uitwerking-head reveal">
-      <h2 class="section-title uw-title">Van strategische video-ads<br><em>naar meer klanten.</em></h2>
-    </div>
-
-    <div class="uw-grid">
-      <div class="uw-card reveal">
-        <span class="uw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/><path d="M8 11.5l2 2 3.5-4"/></svg>
-        </span>
-        <h3 class="uw-naam">Onderzoek &amp; strategie</h3>
-      </div>
-      <div class="uw-card reveal">
-        <span class="uw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>
-        </span>
-        <h3 class="uw-naam">Video-ads</h3>
-      </div>
-      <div class="uw-card reveal">
-        <span class="uw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l4.5-4.5 3.5 3.5 3-3L20 17"/></svg>
-        </span>
-        <h3 class="uw-naam">Foto-ads</h3>
-      </div>
-      <div class="uw-card reveal">
-        <span class="uw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M6.5 6.6h.01M9 6.6h.01"/><path d="M7 13h6M7 16.3h9"/></svg>
-        </span>
-        <h3 class="uw-naam">Landingspagina</h3>
-      </div>
-      <div class="uw-card reveal">
-        <span class="uw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12.6C10.4 9.5 9 7.8 7 7.8c-2.1 0-3.6 1.9-3.6 4.3S4.9 16.4 7 16.4c2 0 3.4-1.9 5-5 1.6-3.1 3-4.6 5-4.6 2.1 0 3.6 1.9 3.6 4.3s-1.5 4.3-3.6 4.3c-2 0-3.4-1.7-5-4.8z"/></svg>
-        </span>
-        <h3 class="uw-naam">Meta Ads</h3>
-      </div>
-      <div class="uw-card reveal">
-        <span class="uw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="6" rx="3"/><circle cx="7.2" cy="8" r="1.5"/><path d="M4 15h13M4 18.5h9"/></svg>
-        </span>
-        <h3 class="uw-naam">Google Ads</h3>
-      </div>
-      <div class="uw-card reveal">
-        <span class="uw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="7.6" cy="9" r="1.1"/><circle cx="7.6" cy="15" r="1.1"/><path d="M11 9h6M11 15h6"/></svg>
-        </span>
-        <h3 class="uw-naam">Eigen CRM-systeem</h3>
-      </div>
-      <div class="uw-card reveal">
-        <span class="uw-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 13.5A8.5 8.5 0 0 1 5.9 18.4"/><path d="M3.6 10.5A8.5 8.5 0 0 1 18.1 5.6"/><path d="M18.3 2.6v3.2h-3.2M5.7 21.4v-3.2h3.2"/></svg>
-        </span>
-        <h3 class="uw-naam">Beheer &amp; follow-up</h3>
-      </div>
-    </div>
-
-    <div class="uw-cta reveal">
-      <a href="#contact" class="btn-primary">
-        Laat jou ook ontzorgen met video voorop
-        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" aria-hidden="true"><path d="M10.5 1L15.5 6M15.5 6L10.5 11M15.5 6H1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="werk" class="portfolio-section">
-  <div class="portfolio-inner">
-    <div class="section-header reveal">
-      <div>
-        <p class="section-tag">03. Portfolio</p>
-        <h2 class="section-title">Ons werk<br>spreekt voor zich</h2>
-      </div>
-    </div>
-
-    <div class="werk-list">
-
-      <!-- KASTEEL DE HAAR -->
-      <div class="werk-card reveal" data-full="yt:70lcgeD5yjs">
-        <div class="werk-card-top">
-          <span class="werk-label">KASTEEL DE HAAR</span>
-          <div class="werk-dots"><span></span><span></span><span></span></div>
-        </div>
-        <div class="werk-video-wrap">
-          <video class="werk-preview" muted loop playsinline preload="none" poster="project-assets/videos-web/posters/kasteel-de-haar-preview.webp" data-src="project-assets/videos-web/kasteel-de-haar-preview.mp4"></video>
-          <div class="werk-play-btn">
-            <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M1 1L19 11L1 21V1Z" fill="white"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- VENUE CATERING -->
-      <div class="werk-card reveal" data-full="yt:plrSge3Utlw">
-        <div class="werk-card-top">
-          <span class="werk-label">VENUE CATERING</span>
-          <div class="werk-dots"><span></span><span></span><span></span></div>
-        </div>
-        <div class="werk-video-wrap">
-          <video class="werk-preview" muted loop playsinline preload="none" poster="project-assets/videos-web/posters/venue-catering-preview.webp" data-src="project-assets/videos-web/venue-catering-preview.mp4"></video>
-          <div class="werk-play-btn">
-            <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M1 1L19 11L1 21V1Z" fill="white"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- MIJN EXPERT -->
-      <div class="werk-card reveal" data-full="yt:yMWtCqoRI8s">
-        <div class="werk-card-top">
-          <span class="werk-label">MIJN EXPERT</span>
-          <div class="werk-dots"><span></span><span></span><span></span></div>
-        </div>
-        <div class="werk-video-wrap">
-          <video class="werk-preview" muted loop playsinline preload="none" poster="project-assets/videos-web/posters/mijn-expert-preview.webp" data-src="project-assets/videos-web/mijn-expert-preview.mp4"></video>
-          <div class="werk-play-btn">
-            <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M1 1L19 11L1 21V1Z" fill="white"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- BDSV -->
-      <div class="werk-card reveal" data-full="yt:kemZue1wqxk">
-        <div class="werk-card-top">
-          <span class="werk-label">GROEP BDSV</span>
-          <div class="werk-dots"><span></span><span></span><span></span></div>
-        </div>
-        <div class="werk-video-wrap">
-          <video class="werk-preview" muted loop playsinline preload="none" poster="project-assets/videos-web/posters/groep-bdsv-preview.webp" data-src="project-assets/videos-web/groep-bdsv-preview.mp4"></video>
-          <div class="werk-play-btn">
-            <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M1 1L19 11L1 21V1Z" fill="white"/></svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- BEKIJK MEER -->
-      <div class="werk-meer-wrap">
-        <a href="#contact" class="werk-meer-btn">
-          Bekijk meer
-          <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M12 1L17 6M17 6L12 11M17 6H1" stroke="currentColor" stroke-width="1.5"/></svg>
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- LIGHTBOX -->
-<div class="werk-lightbox" id="werkLightbox">
-  <div class="werk-lightbox-bg" id="werkLightboxBg"></div>
-  <button class="werk-lightbox-close" id="werkLightboxClose">
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M1 1L19 19M19 1L1 19" stroke="white" stroke-width="2"/></svg>
-  </button>
-  <iframe class="werk-lightbox-video" id="werkLightboxVideo" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
-</div>
-
-<style>
-.portfolio-section {
-  padding: 120px 0;
-  background: var(--dark);
-  border-top: 1px solid var(--border);
-}
-.portfolio-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
-
-.werk-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-top: 64px;
-}
-
-.werk-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: border-color 0.3s, transform 0.3s;
-  padding: 10px;
-}
-.werk-card:hover {
-  border-color: rgba(200,84,26,0.35);
-  transform: translateY(-2px);
-}
-
-.werk-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 10px 10px;
-}
-.werk-label {
-  font-family: var(--font-condensed);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.werk-dots {
-  display: flex;
-  gap: 6px;
-}
-.werk-dots span {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-}
-.werk-dots span:nth-child(1) { background: #e74c3c; }
-.werk-dots span:nth-child(2) { background: #f39c12; }
-.werk-dots span:nth-child(3) { background: #2ecc71; }
-
-.werk-video-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16/9;
-  overflow: hidden;
-  background: #000;
-  border-radius: 10px;
-}
-.werk-preview {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  display: block;
-  transition: transform 0.4s;
-  transform: scale(1.05);
-}
-.werk-card:hover .werk-preview {
-  transform: scale(1.07);
-}
-
-.werk-play-btn {
-  position: absolute;
-  bottom: 20px; right: 20px;
-  width: 48px; height: 48px;
-  background: rgba(255,255,255,0.15);
-  border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  backdrop-filter: blur(8px);
-  transition: all 0.25s;
-}
-.werk-card:hover .werk-play-btn {
-  background: var(--orange);
-  border-color: var(--orange);
-  transform: scale(1.1);
-}
-
-.werk-meer-wrap {
-  display: flex;
-  justify-content: center;
-  padding: 16px 0 8px;
-}
-.werk-meer-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-condensed);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--white);
-  text-decoration: none;
-  border: 1px solid var(--border-strong, rgba(255,255,255,0.13));
-  padding: 16px 40px;
-  border-radius: 4px;
-  transition: all 0.25s;
-  background: transparent;
-}
-.werk-meer-btn:hover {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--white);
-  gap: 18px;
-}
-.werk-lightbox {
-  position: fixed; inset: 0;
-  z-index: 10000;
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-.werk-lightbox.active {
-  opacity: 1;
-  pointer-events: all;
-}
-.werk-lightbox-bg {
-  position: absolute; inset: 0;
-  background: rgba(0,0,0,0.92);
-  cursor: pointer;
-}
-.werk-lightbox-close {
-  position: absolute;
-  top: 24px; right: 24px;
-  width: 48px; height: 48px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-  z-index: 2;
-  transition: all 0.2s;
-}
-.werk-lightbox-close:hover { background: var(--orange); border-color: var(--orange); }
-.werk-lightbox-video {
-  position: relative; z-index: 2;
-  width: 90vw;
-  max-width: 1100px;
-  aspect-ratio: 16/9;
-  border-radius: 8px;
-  background: #000;
-  border: none;
-}
-</style>
-
-<script>
-(function() {
-  // Autoplay preview videos. robust approach
-  function tryPlay(video) {
-    video.muted = true;
-    const attempt = () => video.play().catch(() => setTimeout(attempt, 300));
-    if (video.readyState >= 2) {
-      attempt();
-    } else {
-      video.addEventListener('canplay', attempt, { once: true });
-      video.addEventListener('loadeddata', attempt, { once: true });
-      attempt(); // try immediately too
-    }
-  }
-
-  // Bron pas inladen wanneer de kaart bijna in beeld komt; daarvoor staat de
-  // poster er. Scheelt megabytes bij het openen van de pagina.
-  document.querySelectorAll('.werk-preview').forEach(video => {
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) { video.pause(); return; }
-        if (!video.src && video.dataset.src) {
-          video.preload = 'auto';
-          video.src = video.dataset.src;
-        }
-        tryPlay(video);
-      });
-    }, { rootMargin: '300px 0px', threshold: 0.01 });
-    obs.observe(video);
-  });
-
-  // Lightbox. supports YouTube (yt:VIDEO_ID) and local mp4
-  const lightbox = document.getElementById('werkLightbox');
-  const lbVideo = document.getElementById('werkLightboxVideo');
-  const lbClose = document.getElementById('werkLightboxClose');
-  const lbBg = document.getElementById('werkLightboxBg');
-
-  function openLightbox(key) {
-    lightbox.classList.add('active');
-    if (key.startsWith('yt:')) {
-      const id = key.replace('yt:', '');
-      lbVideo.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&vq=hd1080&hd=1`;
-    } else {
-      lbVideo.src = key;
-    }
-  }
-
-  document.querySelectorAll('.werk-card').forEach(card => {
-    card.addEventListener('click', () => openLightbox(card.dataset.full));
-  });
-
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    lbVideo.src = '';
-  }
-
-  lbClose.addEventListener('click', closeLightbox);
-  lbBg.addEventListener('click', closeLightbox);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-})();
-</script>
-
-
-
-
-
-
 <script>
 // Deeltjesveld over de secties onder de hero. Ze zitten boven de sectie-achtergrond
 // maar onder de inhoud, en zweven traag met elk een eigen richting en tempo.
@@ -3790,7 +3344,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (window.matchMedia('(max-width: 900px)').matches ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const targets = ['.services-slider-section', '.uitwerking-section', '.portfolio-section', '.dk', '.kr'];
+  const targets = ['.services-slider-section', '.dk', '.kr', '.iv'];
   let seed = 20260831;
   const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 
@@ -3945,7 +3499,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="ct-left reveal">
       <div class="ct-watermark"></div>
-      <p class="section-tag">05. Contact</p>
+      <p class="section-tag">Contact</p>
       <h2 class="section-title ct-title">Klaar voor<br>meer leads?</h2>
       <p class="ct-sub">Laat je gegevens achter en we plannen een vrijblijvend introgesprek. Daarin bekijken we samen wat videomarketing concreet voor jouw bedrijf kan opleveren.</p>
       <ul class="ct-points">
