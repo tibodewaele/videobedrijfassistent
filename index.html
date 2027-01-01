@@ -128,6 +128,16 @@
     transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--white); }
+  .nav-links { align-items: center; }
+  .nav-links li { display: flex; align-items: center; }
+  .nav-portaal a { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+  .nav-cta { white-space: nowrap; }
+  @media (min-width: 769px) and (max-width: 1050px) {
+    nav { padding: 24px 28px; }
+    .nav-logo-img { height: 72px; }
+    .nav-links { gap: 22px; }
+    .nav-links a { font-size: 14px; letter-spacing: 1.5px; }
+  }
   .nav-cta {
     position: relative;
     background: var(--orange);
@@ -1614,8 +1624,10 @@
 
     /* NAV */
     nav { padding: 16px 20px; }
-    .nav-links { display: none; }
-    .nav-cta { display: none; }
+    /* op een telefoon blijft enkel de ingang voor klanten over */
+    .nav-links li:not(.nav-portaal) { display: none; }
+    .nav-portaal a { padding: 11px 14px; gap: 7px; font-size: 13px; letter-spacing: 1.5px; color: var(--white); border: 1px solid rgba(240,237,232,.28); border-radius: 999px; background: rgba(8,4,2,.55); }
+    @media (max-width: 359px) { .nav-portaal a { padding: 10px 11px; font-size: 12px; letter-spacing: .8px; } }
     /* het logo stond op 104px en nam op een telefoon bijna de volle breedte in,
        waardoor het over de badge en de titel viel */
     .nav-logo-img { height: 46px; }
@@ -1770,6 +1782,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <ul class="nav-links">
     <li><a href="#wat-we-maken">Diensten</a></li>
     <li><a href="#diensten">Klanten</a></li>
+    <li class="nav-portaal"><a href="/portaal"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2 14.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/></svg>Klantenportaal</a></li>
     <li><a href="#contact" class="nav-cta">Plan een call</a></li>
   </ul>
 </nav>

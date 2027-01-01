@@ -1,5 +1,17 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/portaal",
+      "destination": "https://contour-portaal.contour-portaal.workers.dev/",
+      "permanent": false
+    },
+    {
+      "source": "/portaal/:pad*",
+      "destination": "https://contour-portaal.contour-portaal.workers.dev/:pad*",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/project-assets/(.*)",
